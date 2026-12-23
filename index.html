@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falta uno</title>
+<meta name="description" content="Encuentra dúo o equipo para jugar al LoL: toca tu posición, mira quién la busca y apúntate.">
+<meta property="og:title" content="Falta uno">
+<meta property="og:description" content="Encuentra dúo o equipo para jugar al LoL.">
+<meta name="theme-color" content="#0c211c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c211c;--ink:#eef4e2;--soft:#a9c0b0;--panel:#17362d;--line:#3a5d4e;--seat:#214539;--mine:#8fd6bd;--onmine:#08221c;--hot:#ff9d83;--coral:#ff7352;--pine:#071713;--sand:#f3dfa8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0}
+h2{font-size:clamp(32px,5vw,42px)}p{margin:0}svg{display:block}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1200px;margin:auto}
+button,select,input,textarea{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:9px 14px}
+button{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .12s}
+button:active{transform:translateY(2px)}button:hover{filter:brightness(1.05)}button:disabled{opacity:.55;cursor:default}
+.go{background:var(--coral);border-color:var(--coral);color:#2b0d05;box-shadow:0 3px 0 #b9452a}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:radial-gradient(80% 75% at 68% 42%,#3b7a5c,#1b4c3e 50%,#0c2a23 82%);color:#f3f7ea;padding-block:14px 20px;overflow:hidden;position:relative;isolation:isolate}.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{font-size:28px;display:flex;align-items:center;gap:10px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,52px);max-width:none;text-wrap:balance}
+.hero .lead{font-size:18px;margin:12px 0 0;max-width:36ch;color:#d5e6d6}
+.hero .count{margin-top:16px;font-weight:600;color:var(--sand)}
+.map{position:relative;aspect-ratio:720/530;width:100%}
+.map svg.isle{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tok{position:absolute;transform:translate(-50%,-50%);width:clamp(46px,8vw,66px);height:clamp(46px,8vw,66px);min-height:0;padding:0;border-radius:50%;border:3px solid #fffdf2;background:#145246;color:#fffdf2;box-shadow:0 5px 0 #07241e,0 12px 14px #0005}
+.tok:active{transform:translate(-50%,-46%)}
+.tok svg{width:54%;height:54%}
+.tok b{position:absolute;top:calc(100% + 1px);font-size:13px;line-height:1;padding:4px 7px;border-radius:7px;background:#fffdf2;color:#0f2e28;white-space:nowrap}
+.tok i{position:absolute;right:-9px;top:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--sand);color:#3b2c06;font:700 13px/22px Barlow,sans-serif;padding:0 5px}
+.tok[aria-pressed=true]{background:var(--coral);color:#2b0d05}.tok[aria-pressed=true] b{background:var(--coral)}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:none}.map{width:calc(100% + 24px);margin:22px -12px 0}}
+</style>
+<header class="band hero"><div class="in">
+<div class="top"><div class="logo"><svg width="58" height="20" viewBox="0 0 58 20" aria-hidden="true"><g fill="#8fd6bd"><circle cx="6" cy="10" r="4.5"/><circle cx="17" cy="10" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="39" cy="10" r="4.5"/></g><circle cx="50" cy="10" r="5" fill="none" stroke="#ff7352" stroke-width="2.4" stroke-dasharray="3.6 2.1"/></svg>Falta uno</div>
+<button class="go" type="button" data-open>Publicar</button></div>
+<div class="grid"><div><h1>Tu equipo te está buscando</h1>
+<p class="lead">Toca tu posición en el mapa y verás quién la necesita para jugar al LoL.</p>
+<p class="count" id="count" role="status">Cargando anuncios…</p></div>
+<div class="map" id="map" role="group" aria-label="Tu posición"><svg class="isle" id="isle" viewBox="0 0 720 530" aria-hidden="true"></svg></div></div>
+</div></header>
+
+<style>
+main{padding-block:20px 110px}
+.bar{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 20px;padding:4px 16px 8px;scrollbar-width:none}
+.bar>*{flex:none}.bar select{border-radius:23px;font-weight:600;max-width:190px}.bar button{border-radius:23px}
+.bar select.on,.bar [aria-pressed=true]{background:var(--mine);color:var(--onmine);border-color:var(--mine)}
+.bar option{background:var(--panel);color:var(--ink)}
+#list,.demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.ad{background:linear-gradient(165deg,#214a3c,#15322a 55%);border:1.5px solid #3f6655;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--line),0 10px 26px -14px #0006;position:relative}
+.ad.own{outline:2px solid var(--mine)}
+.who{display:flex;gap:12px;align-items:center}.who>svg{flex:none}.who h3{font-size:27px;overflow-wrap:anywhere}.who h3 span{color:var(--soft);font-weight:700}
+.who small{font-size:14px;color:var(--soft)}
+.fit{align-self:flex-start;background:var(--sand);color:#3b2c06;font-weight:700;font-size:14px;border-radius:8px;padding:3px 9px}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0;text-align:center;font-size:13px;line-height:1.2}
+.seats div{width:46px;height:46px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;background:var(--seat);color:var(--soft)}
+.seats svg{width:24px;height:24px}.seats li{color:var(--soft)}
+.seats .m div{background:var(--mine);color:var(--onmine)}.seats .m{color:var(--ink);font-weight:600}
+.seats .w div{background:none;border:2.5px dashed var(--coral);color:var(--hot)}.seats .w{color:var(--hot);font-weight:700}
+.seats .m.w div{background:var(--mine);color:var(--onmine)}
+.sum{font-size:16px}.sum span{color:var(--soft)}.msg{overflow-wrap:anywhere;white-space:pre-line}
+.acts{display:flex;gap:8px;margin-top:auto}.acts>*{flex:1;padding-inline:8px}
+.apps{border-top:1.5px solid var(--line);padding-top:12px;display:grid;gap:8px}.apps div{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}.apps button{flex:none}
+.state{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center}
+.state h3{font-size:30px}.state p{margin:8px 0 16px;max-width:46ch;color:var(--soft)}
+.state .ad{pointer-events:none}.tag{position:absolute;right:16px;top:-11px;background:var(--sand);color:#3b2c06;font-weight:700;font-size:13px;border-radius:7px;padding:2px 9px}
+.skel{height:250px;border-radius:20px;background:var(--seat);animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.5}}
+.dock{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:2}.dock button{width:100%;min-height:52px;font-size:18px}
+@media(min-width:761px){.dock{display:none}main{padding-block:40px 64px}}
+</style>
+<main class="band"><div class="in">
+<h2 id="head">Buscan gente ahora</h2>
+<div class="bar"><button type="button" id="f-fit" aria-pressed="false" hidden>Encajan conmigo</button>
+<select id="f-server" aria-label="Servidor"></select><select id="f-mode" aria-label="Modo"></select><select id="f-rank" aria-label="Rango"></select>
+<button id="f-clear" type="button" hidden>Quitar filtros</button></div>
+<div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div></main>
+<style>footer{background:var(--pine);color:#d5e6d6;font-size:14px;padding-block:28px}footer p{max-width:80ch}footer p+p{margin-top:10px}footer b{color:#fff}@media(max-width:760px){footer{padding-bottom:96px}}</style>
+<footer class="band"><div class="in"><p><b>Nadie necesita tu contraseña para jugar contigo.</b> Si alguien te la pide, no es un compañero.</p>
+<p>Tu anuncio deja de verse a los 3 días. Guardamos una clave en tu navegador para que solo tú puedas editarlo.</p><p>Falta uno es una versión provisional. No está respaldada por Riot Games ni refleja sus opiniones o las de quienes producen o gestionan sus propiedades. Riot Games y League of Legends son marcas de Riot Games, Inc.</p></div></footer>
+<div class="dock"><button class="go" type="button" data-open>Publicar mi anuncio</button></div>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(980px,100vw - 32px);max-width:none;max-height:min(92dvh,900px);border-radius:24px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#04120fcc}
+.dh{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 20px}.dh h2{font-size:32px}
+.dh button{width:46px;padding:0;border-radius:50%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;padding:4px 20px 20px;align-items:start}
+.pre{position:sticky;top:84px;display:grid;gap:10px}.pre .ad{pointer-events:none}.pre p{font-size:14px;color:var(--soft)}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.f .w2{grid-column:1/-1}
+.f label.l{display:grid;gap:6px;font-weight:700}.f input:not([type=radio],[type=checkbox]),.f select,.f textarea{width:100%;font-weight:400}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;min-height:0}
+.pick span{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:4px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-size:15px}
+.five span{flex-direction:column;gap:3px;padding:9px 2px;font-size:13px}.five svg{width:24px;height:24px}
+.pick input:checked+span{background:var(--mine);border-color:var(--mine);color:var(--onmine);font-weight:700}
+#p-want input:checked+span{background:var(--coral);border-color:var(--coral);color:#2b0d05}
+.pick input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quick button{min-height:44px;font-size:14px;font-weight:600;padding:4px 12px}
+#hint{font-size:14px;color:var(--mine);font-weight:600;margin-top:6px}#hint:empty{display:none}.err{color:var(--hot);font-weight:700}
+.df{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;z-index:3}.df p{flex:1 0 100%}.df p:empty{display:none}.df button{flex:1}
+#join{width:min(440px,100vw - 32px)}#join .f{padding:4px 20px 20px;grid-template-columns:minmax(0,1fr)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#fffdf2;color:#0f2e28;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0007;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast:empty{display:none}
+@media(max-width:760px){#post{width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:94dvh}.two{grid-template-columns:minmax(0,1fr)}.pre{position:static}}
+</style>
+<dialog id="post" aria-labelledby="ftitle"><div class="dh"><h2 id="ftitle">Tu anuncio</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<div class="two"><form class="f" id="form" novalidate>
+<div class="w2"><label class="l">Riot ID<input id="p-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint"></label><p id="hint" role="status"></p></div>
+<label class="l">Servidor<select id="p-server"></select></label>
+<label class="l">Rango<select id="p-rank"></select></label>
+<fieldset class="w2"><legend>Yo juego de</legend><div class="pick five" id="p-mine"></div></fieldset>
+<fieldset class="w2"><legend>Me falta</legend><div class="pick five" id="p-want"></div></fieldset>
+<fieldset class="w2"><legend>Modo</legend><div class="pick" id="p-mode"></div></fieldset>
+<label class="l w2">Voz<select id="p-voice"><option>Discord</option><option>Chat del juego</option><option>Me da igual</option></select></label>
+<div class="w2"><label class="l">Cuándo juego<input id="p-when" maxlength="60" placeholder="Por ejemplo, de 22:00 a 01:00"></label>
+<div class="quick"><button type="button">Ahora mismo</button><button type="button">Por las tardes</button><button type="button">Por las noches</button><button type="button">Fines de semana</button></div></div>
+<label class="l w2">Mensaje<textarea id="p-msg" rows="3" maxlength="240" placeholder="Campeones que juegas, qué tipo de compañero buscas…"></textarea></label>
+</form><div class="pre"><b>Así se verá</b><div id="preview"></div><p>Tu Riot ID lo verá cualquiera que abra la página. El anuncio se retira solo a los 3 días y se edita desde este mismo navegador.</p></div></div>
+<div class="df"><p class="err" id="say" role="alert"></p><button type="button" id="copy">Copiar texto</button><button class="go" form="form" id="send">Publicar</button></div></dialog>
+
+<dialog id="join" aria-labelledby="jt"><div class="dh"><h2 id="jt">Me apunto</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<form class="f" id="jform" novalidate><p id="jto"></p><label class="l">Tu Riot ID<input id="j-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label class="l">Jugaré de<select id="j-role"></select></label><p class="err" id="jsay" role="alert"></p><button class="go" id="jsend">Apuntarme</button></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ROLES=['Top','Jungla','Mid','ADC','Support'],SERVERS=['EUW','EUNE','LAN','LAS','NA','BR','TR','KR','JP','OCE'];
+const RANKS=['Sin rango','Hierro','Bronce','Plata','Oro','Platino','Esmeralda','Diamante','Maestro','Gran Maestro','Aspirante'];
+const GEM=['#8a9a92','#6d625c','#b0713f','#a9bac2','#e5b53c','#3fb0a4','#2fa866','#6b95ec','#b065d8','#e04b47','#4fc8ee'];
+const MODES=['SoloQ en dúo','Flex','Normales','ARAM','Clash'],LIFE=3*864e5;
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON=[
+ ic('<path d="M20 4 9.5 14.5M20 4h-4.5L7 12.500M20 4v4.500L11.500 17M5.500 11 13 18.500M8.500 15.500 4 20"/>'),
+ ic('<path d="M12 21c-5-3-7-7-6-12 3 .5 5 2.500 6 5 1-2.500 3-4.500 6-5 1 5-1 9-6 12ZM12 14c-2-4-2-8 0-11 2 3 2 7 0 11"/>'),
+ ic('<path d="M12 2.500 14.600 9.400 21.500 12 14.600 14.600 12 21.500 9.400 14.600 2.500 12 9.400 9.400Z"/>'),
+ ic('<path d="M6 3.500c8 1 13.500 6.500 14.500 14.500M6 3.500 20.500 18M4 20 14.500 9.500M10.500 9.500h4v4M4 20v-3.500M4 20h3.500"/>'),
+ ic('<path d="M12 3 20 6v5.500c0 4.700-3.200 8-8 9.500-4.800-1.500-8-4.800-8-9.500V6ZM12 8.500v7M8.500 12h7"/>')];
+const gem=r=>{const c=GEM[Math.max(0,RANKS.indexOf(r))];return `<svg width="46" height="50" viewBox="0 0 46 50" aria-hidden="true"><path d="M23 1 44 14V36L23 49 2 36V14Z" fill="${c}"/><path d="M23 1 44 14V36L23 49Z" fill="#000" opacity=".2"/><path d="M23 10 35.500 18V32L23 40 10.500 32V18Z" fill="#fff" opacity=".38"/><path d="M2 14 23 1 44 14 35.500 18 23 10 10.500 18Z" fill="#fff" opacity=".28"/></svg>`};
+const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
+$('f-server').innerHTML='<option value="">Servidor</option>'+opts(SERVERS);$('f-rank').innerHTML='<option value="">Rango</option>'+opts(RANKS);$('f-mode').innerHTML='<option value="">Modo</option>'+opts(MODES);
+$('p-server').innerHTML=opts(SERVERS);$('p-rank').innerHTML=opts(RANKS);
+$('p-mode').innerHTML=MODES.map((m,i)=>`<label><input type="radio" name="mode" id="mode-${i}" value="${m}"${i?'':' checked'}><span>${m}</span></label>`).join('');
+for(const k of['mine','want'])$('p-'+k).innerHTML=ROLES.map((r,i)=>`<label><input type="checkbox" id="${k}-${i}" value="${r}"><span>${ICON[i]}${r}</span></label>`).join('');
+
+// Claro del bosque: u,v van de 0 a 100; base azul en (0,0), roja en (100,100)
+const P=(u,v)=>[40+(u+v)*3.2,250+(u-v)*2],pt=(u,v)=>P(u,v).join(' ');
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const shade=(x,y,w,h)=>`<ellipse cx="${x+w*.35}" cy="${y+2}" rx="${w}" ry="${h}" fill="#08251c" opacity=".55"/>`;
+const PAL=[['#2f7a55','#1b5340','#63b276'],['#3b8a58','#22613f','#85c67d'],['#23694f','#144538','#4b9d74']];
+const oak=(u,v,k=1,c=0)=>{const[x,y]=P(u,v),[a,b,l]=PAL[c],e=(dx,dy,q,f)=>`<circle cx="${x+dx*k}" cy="${y+dy*k}" r="${q*k}" fill="${f}"/>`;
+ return shade(x,y,20*k,8*k)+`<path d="M${x-4*k} ${y+1}L${x-2*k} ${y-20*k}H${x+3*k}L${x+5*k} ${y+1}Z" fill="#4a3828"/>`+e(9,-22,13,b)+e(-9,-23,13,a)+e(3,-35,14,a)+e(12,-29,8,b)+e(-6,-37,8,l)+e(-14,-27,5,l)};
+const fir=(u,v,k=1,c=0)=>{const[x,y]=P(u,v),[a,b]=PAL[c];return shade(x,y,16*k,6*k)+[[0,17,26],[-12,14,24],[-24,10,24]].map(([d,w,h])=>{const t=y+d*k;return `<path d="M${x} ${t-h*k}L${x+w*k} ${t}Q${x} ${t+6*k} ${x-w*k} ${t}Z" fill="${a}"/><path d="M${x} ${t-h*k}L${x+w*k} ${t}Q${x+8*k} ${t+4*k} ${x+3*k} ${t+3*k}Z" fill="${b}"/>`}).join('')};
+const rock=(u,v,k=1)=>{const[x,y]=P(u,v);return shade(x,y,30*k,11*k)+`<path d="M${x-28*k} ${y}L${x-24*k} ${y-17*k}L${x-8*k} ${y-27*k}L${x+14*k} ${y-24*k}L${x+27*k} ${y-12*k}L${x+29*k} ${y+1}Q${x} ${y+12*k} ${x-28*k} ${y}" fill="#7d8b80"/><path d="M${x+4*k} ${y-14*k}L${x+27*k} ${y-12*k}L${x+29*k} ${y+1}Q${x+18*k} ${y+7*k} ${x+6*k} ${y+6*k}Z" fill="#48594f"/><path d="M${x-24*k} ${y-17*k}L${x-8*k} ${y-27*k}L${x+14*k} ${y-24*k}L${x+27*k} ${y-12*k}Q${x+14*k} ${y-9*k} ${x+4*k} ${y-14*k}Q${x-10*k} ${y-8*k} ${x-24*k} ${y-17*k}" fill="#5d9a63"/>`};
+const ruin=(u,v)=>{const[x,y]=P(u,v),c=(d,h)=>`<path d="M${x+d-6} ${y}V${y-h}l5-4 4 3 3-2V${y}q-6 4-12 0" fill="#c8c8ae"/><path d="M${x+d+1} ${y+2}V${y-h}l5 0V${y}Z" fill="#7f8874"/>`;return shade(x,y,27,9)+c(-17,40)+c(15,24)+`<path d="M${x-26} ${y-39}h20l6 5-3 6h-23Z" fill="#dedcc2"/><path d="M${x-24} ${y-39}q4 12 1 20" stroke="#5d9a63" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+const glow=(u,v)=>{const[x,y]=P(u,v);return `<ellipse cx="${x}" cy="${y-3}" rx="26" ry="17" fill="url(#gl)"/>`+[[-7,9],[1,14],[8,8]].map(([d,h])=>`<path d="M${x+d} ${y}v${-h}" stroke="#dff7e4" stroke-width="2.500"/><path d="M${x+d-6} ${y-h}q6-9 12 0Z" fill="#9ff0d8"/>`).join('')};
+const tower=(u,v,a,b)=>{const[x,y]=P(u,v);return shade(x,y,19,8)+`<path d="M${x-14} ${y}V${y-7}H${x+14}V${y}Q${x} ${y+7} ${x-14} ${y}" fill="#a9ac95"/><path d="M${x-9} ${y-6}L${x-6} ${y-34}H${x+6}L${x+9} ${y-6}Z" fill="#d6d5bd"/><path d="M${x+1} ${y-5}V${y-34}H${x+6}L${x+9} ${y-6}Z" fill="#868c78"/><path d="M${x-11} ${y-42}L${x-7} ${y-32}H${x+7}L${x+11} ${y-42}L${x+4} ${y-36}H${x-4}Z" fill="#b9bca4"/><path d="M${x} ${y-61} ${x+9} ${y-48} ${x} ${y-37} ${x-9} ${y-48}Z" fill="${a}"/><path d="M${x} ${y-61} ${x+9} ${y-48} ${x} ${y-37}Z" fill="${b}"/>`};
+const base=(u,v,a,b,g)=>{const[x,y]=P(u,v),e=(d,w,h,f)=>`<ellipse cx="${x}" cy="${y+d}" rx="${w}" ry="${h}" fill="${f}"/>`,pil=(d,k)=>`<path d="M${x+d-5} ${y+k}v-26l5-6 5 6v26q-5 3-10 0" fill="#cfd0b8"/><path d="M${x+d} ${y+k+2}v-34l5 6v26Z" fill="#858b77"/>`;
+ return e(12,56,30,'#56604f')+e(4,56,30,'#a4a88f')+e(4,44,23,'#7a8270')+e(-1,44,23,'#c9caaf')+e(-2,29,15,b)+pil(-30,-14)+pil(30,-14)+`<ellipse cx="${x}" cy="${y-34}" rx="62" ry="58" fill="url(#${g})"/><path d="M${x} ${y-84} ${x+19} ${y-40} ${x} ${y+2} ${x-19} ${y-40}Z" fill="${a}"/><path d="M${x} ${y-84} ${x+19} ${y-40} ${x} ${y+2}Z" fill="${b}"/><path d="M${x} ${y-84} ${x-19} ${y-40} ${x-5} ${y-37}Z" fill="#fff" opacity=".5"/>`+pil(-46,8)+pil(46,8)};
+const lanes=`M${pt(9,9)}L${pt(9,82)}Q${pt(9,91)} ${pt(18,91)}L${pt(91,91)}M${pt(9,9)}L${pt(82,9)}Q${pt(91,9)} ${pt(91,18)}L${pt(91,91)}M${pt(9,9)}L${pt(91,91)}`;
+const river='M340 20C404 96 312 146 350 210S420 336 354 384 380 460 372 490';
+const top=`M${pt(-5,-5)}L${pt(-5,105)}L${pt(105,105)}L${pt(105,-5)}Z`;
+const sc=[],add=(u,v,h)=>sc.push([u-v,h]);
+for(let i=0;i<=16;i++){const q=-8+i*7.2;for(const[u,v]of[[-9,q],[q,109]]){const k=.95+rnd()*.5;add(u-rnd()*5,v+rnd()*5,(rnd()<.5?oak:fir)(u,v,k,rnd()*3|0));add(u-14,v+14,fir(u-10,v+10,k*1.15,2))}
+ for(const[u,v]of[[q,-11],[111,q]]){add(u,v,(rnd()<.6?oak:fir)(u+3,v-3,.75+rnd()*.3,2))}}
+for(const[u,v,k]of[[20,60,.9],[36,72,1],[58,78,.9],[28,44,.8],[78,60,.9],[60,30,1],[72,44,.9],[42,20,.8],[24,30,.7],[70,82,.7]])add(u,v,rock(u,v,k));
+for(const[u,v]of[[17,52],[25,69],[31,60],[44,80],[50,70],[64,72],[80,70],[72,78],[39,56],[20,38],[52,22],[34,17],[66,20],[80,34],[82,50],[66,52],[56,38],[46,32],[30,24],[60,62],[24,80],[76,20]])add(u,v,(rnd()<.62?oak:fir)(u,v,.62+rnd()*.26,rnd()*3|0));
+add(43,66,ruin(43,66));add(68,34,ruin(68,34));for(const[u,v]of[[29,53],[55,82],[74,54],[48,26],[37,81],[80,24]])add(u,v,glow(u,v));
+for(const[u,v]of[[9,40],[9,66],[31,31],[40,9],[66,9]])add(u,v,tower(u,v,'#a8e0ff','#4a97dc'));
+for(const[u,v]of[[34,91],[62,91],[69,69],[91,36],[91,62]])add(u,v,tower(u,v,'#ffb29e','#dc5842'));
+const rg=(i,c)=>`<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity=".65"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+$('isle').innerHTML=`<defs>${rg('gl','#8ff5d6')}${rg('gb','#7cc9ff')}${rg('gr2','#ff8f78')}${rg('sun','#ffeeb0')}${rg('sh','#04140f')}<linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd9cc"/><stop offset="1" stop-color="#1f7f8c"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9a5c"/><stop offset="1" stop-color="#2a6248"/></linearGradient><clipPath id="cl"><path d="${top}"/></clipPath></defs>
+<ellipse cx="360" cy="262" rx="440" ry="300" fill="url(#sh)"/><path d="${top}" fill="#163f31" transform="translate(0 12)"/><path d="${top}" fill="url(#gr)"/>
+<g clip-path="url(#cl)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${river}" stroke="#4b6a50" stroke-width="78"/><path d="${river}" stroke="#1b5a58" stroke-width="66"/><path d="${river}" stroke="url(#rv)" stroke-width="56" transform="translate(0 4)"/><path d="M344 78q14 12 4 28M336 176q-8 12 4 26M380 306q10 14-4 32M350 404q4 12 12 16M362 150q8 8 4 18" stroke="#d8fbf2" stroke-width="3" opacity=".7"/>
+<path d="${lanes}" stroke="#4f5a3c" stroke-width="32" transform="translate(0 3)"/><path d="${lanes}" stroke="#a99a70" stroke-width="25"/><path d="${lanes}" stroke="#d3c598" stroke-width="13" stroke-dasharray="5 19"/><path d="${lanes}" stroke="#c0b184" stroke-width="7" stroke-dasharray="2 14" transform="translate(6 -6)"/></g>
+<path d="M312 262q48 26 96 0v12q-48 24-96 0Z" fill="#5f6957"/><path d="M312 238q48-14 96 0v24q-48-16-96 0Z" fill="#cfcdb2"/><path d="M328 236v23M344 233v23M360 232v23M376 233v23M392 236v23" stroke="#8f947e" stroke-width="2"/>
+<ellipse cx="250" cy="150" rx="250" ry="150" fill="url(#sun)" opacity=".4"/>${sc.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}${base(5,5,'#c2eaff','#4c9fe6','gb')}${base(95,95,'#ffc6b6','#e25a44','gr2')}`;
+const POS=[[10,90],[18,49],[50,50],[72,8],[95,28]];
+$('map').insertAdjacentHTML('beforeend',ROLES.map((r,i)=>{const[x,y]=P(...POS[i]);return `<button type="button" class="tok" data-r="${r}" aria-pressed="false" style="left:${x/7.2}%;top:${y/5.3}%">${ICON[i]}<b>${r}</b><i hidden></i></button>`}).join(''));
+
+let ads=[],joins={},role='',fit=false,me=null,state='load',target=null,last='';
+const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const FS=['f-server','f-mode','f-rank'];for(const i of FS){$(i).value=store.get(i);if($(i).selectedIndex<0)$(i).value=''}
+const arr=v=>Array.isArray(v)?ROLES.filter(x=>v.includes(x)):[],picked=k=>ROLES.filter((_,i)=>$(k+'-'+i).checked);
+const okRiot=s=>/^[^#]{3,16}#[^#\s]{3,5}$/.test(s);
+const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4));return m<1?'ahora mismo':m<60?`hace ${m} min`:m<1440?`hace ${Math.floor(m/60)} h`:`hace ${Math.floor(m/1440)} d`};
+let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4200)};
+const clip=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('No se pudo copiar: '+t)}};
+const fits=(a,b)=>!!b&&a.id!==me&&a.server===b.server&&a.mode===b.mode&&arr(a.want).some(r=>arr(b.mine).includes(r))&&arr(b.want).some(r=>arr(a.mine).includes(r));
+const appsFor=id=>Object.entries(joins).flatMap(([u,j])=>{const x=j.list?.[id];return x&&u!==id&&Date.now()-x.at<LIFE?[x]:[]});
+function card(a,o={}){
+ const [n,t]=String(a.riot||'TuNombre#TAG').split('#'),mi=arr(a.mine),wa=arr(a.want),own=!o.demo&&a.id===me,joined=!!joins[me]?.list?.[a.id],ap=own?appsFor(a.id):[];
+ return `<article class="ad${own?' own':''}">${o.tag?`<div class="tag">${o.tag}</div>`:''}${o.fit?'<div class="fit">Encajáis</div>':''}
+ <div class="who">${gem(a.rank)}<div><h3>${esc(n)}<span>#${esc(t)}</span></h3><small>${esc(a.rank)} en ${esc(a.server)}, ${own?'tu anuncio, ':''}${ago(a.at)}</small></div></div>
+ <ul class="seats">${ROLES.map((r,i)=>{const m=mi.includes(r),w=wa.includes(r);return `<li class="${m?'m':''} ${w?'w':''}"><div>${ICON[i]}</div>${r}<br>${m&&w?'Yo o tú':w?'Falta':m?'Yo':''}</li>`}).join('')}</ul>
+ <p class="sum"><b>${esc(a.mode)}</b>${a.when?`, ${esc(a.when)}`:''}<br><span>Voz: ${esc(a.voice)}</span></p>${a.msg?`<p class="msg">${esc(a.msg)}</p>`:''}
+ ${o.demo?'':own?`<div class="apps"><b>${ap.length?(ap.length===1?'1 persona se ha apuntado':ap.length+' personas se han apuntado'):'Aún no se ha apuntado nadie'}</b>${ap.map(x=>`<div><span>${esc(x.riot)}, ${esc(x.role)}</span><button data-a="copy" data-v="${esc(x.riot)}">Copiar</button></div>`).join('')}</div><div class="acts"><button data-a="edit">Editar</button><button data-a="del">Retirar</button></div>`
+ :`<div class="acts"><button data-a="copy" data-v="${esc(a.riot)}">Copiar ID</button>${joined?`<button data-a="leave" data-id="${esc(a.id)}">Desapuntarme</button>`:`<button class="go" data-a="join" data-id="${esc(a.id)}">Me apunto</button>`}</div>`}</article>`}
+const live=()=>ads.filter(a=>Date.now()-a.at<LIFE),mineAd=()=>live().find(a=>a.id===me);
+const DEMO={riot:'TuNombre#EUW',rank:'Oro',server:'EUW',mode:'SoloQ en dúo',mine:['Mid'],want:['Jungla'],when:'Por las noches',voice:'Discord',msg:'Busco jungla tranquilo para subir juntos.',at:Date.now()};
+function draw(){
+ const L=live(),my=mineAd(),[s,m,r]=FS.map(i=>$(i).value);if(!my)fit=false;
+ const base=L.filter(a=>(!s||a.server===s)&&(!m||a.mode===m)&&(!r||a.rank===r)&&(!fit||a.id===me||fits(a,my)));
+ const V=base.filter(a=>!role||arr(a.want).includes(role)).sort((a,b)=>(b.id===me)-(a.id===me)||fits(b,my)-fits(a,my)||b.at-a.at);
+ all('.tok').forEach(b=>{const c=base.filter(a=>arr(a.want).includes(b.dataset.r)).length,i=b.querySelector('i');b.setAttribute('aria-pressed',b.dataset.r===role);i.hidden=!c;i.textContent=c});
+ FS.forEach(i=>$(i).classList.toggle('on',!!$(i).value));$('f-clear').hidden=!(s||m||r||role||fit);$('f-fit').hidden=!my;$('f-fit').setAttribute('aria-pressed',fit);
+ $('head').textContent=role?`Necesitan ${role}`:'Buscan gente ahora';
+ $('count').textContent=state==='load'?'Cargando anuncios…':state==='off'?'Tablón sin conexión':L.length?(L.length===1?'1 anuncio activo':L.length+' anuncios activos'):'Sé el primero en publicar';
+ all('.dock button').forEach(b=>b.textContent=my?'Editar mi anuncio':'Publicar mi anuncio');
+ const msg=(h,p,b)=>`<div class="state"><div><h3>${h}</h3><p>${p}</p>${b}</div>${card(DEMO,{demo:1,tag:'Ejemplo'})}</div>`,pub='<button class="go" data-a="new">Publicar mi anuncio</button>';
+ const h=state==='load'?'<div class="skel"></div>'.repeat(3):state==='off'?msg('No se pueden cargar los anuncios','Comprueba tu conexión y recarga la página. También puedes preparar tu anuncio y copiarlo como texto para pasarlo por Discord.',pub)
+ :!L.length?msg('La cola está vacía','Publica el primer anuncio. Los demás verán qué juegas, a quién necesitas y podrán apuntarse con un toque.',pub)
+ :!V.length?msg('Nadie encaja con esos filtros','Quita alguno, o publica tu anuncio para que te encuentren a ti.','<button data-a="clear">Quitar filtros</button>')
+ :V.map(a=>card(a,{fit:fits(a,my)})).join('');
+ if(h!==last){last=h;$('list').innerHTML=h}
+}
+const form=()=>({riot:$('p-riot').value.trim(),server:$('p-server').value,rank:$('p-rank').value,mode:MODES.find((_,i)=>$('mode-'+i).checked)||MODES[0],mine:picked('mine'),want:picked('want'),when:$('p-when').value.trim(),voice:$('p-voice').value,msg:$('p-msg').value.trim()});
+const preview=()=>$('preview').innerHTML=card({...form(),at:Date.now()},{demo:1});
+// El servidor sale de la etiqueta si es la que Riot pone por defecto; el rango, de lo último que publicó ese Riot ID
+const TAG={EUW:'EUW',EUW1:'EUW',EUNE:'EUNE',EUN1:'EUNE',LAN:'LAN',LA1:'LAN',LAS:'LAS',LA2:'LAS',NA:'NA',NA1:'NA',BR:'BR',BR1:'BR',TR:'TR',TR1:'TR',KR:'KR',KR1:'KR',JP:'JP',JP1:'JP',OCE:'OCE',OC1:'OCE'};
+const touched={},norm=s=>s.trim().toLowerCase(),known=()=>{try{return JSON.parse(store.get('known')||'{}')}catch{return{}}};
+function autofill(){const id=$('p-riot').value.trim();$('hint').textContent='';if(!okRiot(id))return;
+ const k=known()[norm(id)]||ads.find(a=>norm(String(a.riot))===norm(id)),sv=k?.server||TAG[id.split('#')[1].toUpperCase()],got=[];
+ if(sv&&SERVERS.includes(sv)&&!touched.server){$('p-server').value=sv;got.push('Servidor')}
+ if(k&&RANKS.includes(k.rank)&&!touched.rank){$('p-rank').value=k.rank;got.push('rango')}else if(!touched.rank)$('p-rank').selectedIndex=0;
+ $('hint').textContent=got.length===2?'Servidor y rango rellenados con tu último anuncio.':got.length?(got[0]==='Servidor'?'Servidor puesto según tu etiqueta; cámbialo si no es ese. Falta tu rango.':'Rango rellenado con tu último anuncio.'):touched.server||touched.rank?'':'Elige tu servidor y tu rango. La próxima vez saldrán solos.';preview();lookup(id)}
+let lt,riotOff=false;function lookup(id){clearTimeout(lt);if(riotOff)return;lt=setTimeout(async()=>{try{const d=await api('riot?id='+encodeURIComponent(id));if(d.off){riotOff=true;return}
+ if($('p-riot').value.trim()!==id)return;if(!touched.server)$('p-server').value=d.server;if(!touched.rank)$('p-rank').value=d.rank;$('hint').textContent=`Según Riot: ${d.rank} en ${d.server}.`;preview()}catch(e){if($('p-riot').value.trim()===id&&e.shown)$('hint').textContent=why(e)+' Elige servidor y rango a mano.'}},600)}
+for(const k of['server','rank'])$('p-'+k).addEventListener('change',()=>{touched[k]=1;$('hint').textContent='';clearTimeout(lt)});$('p-riot').addEventListener('input',autofill);
+const say=t=>$('say').textContent=t;
+function check(){const a=form();
+ if(!okRiot(a.riot)){say('Escribe tu Riot ID completo, con la almohadilla: Nombre#TAG.');$('p-riot').focus();return}
+ if(!a.mine.length||!a.want.length){say('Marca al menos una posición tuya y una que te falte.');$(a.mine.length?'want-0':'mine-0').focus();return}
+ say('');return a}
+function openPost(){const a=mineAd();
+ if(a){for(const k of['riot','server','rank','when','voice','msg'])$('p-'+k).value=a[k]??'';MODES.forEach((m,i)=>$('mode-'+i).checked=m===a.mode);
+  ROLES.forEach((r,i)=>{$('mine-'+i).checked=arr(a.mine).includes(r);$('want-'+i).checked=arr(a.want).includes(r)})}
+ else{if(!$('p-riot').value)$('p-riot').value=store.get('riot');if(role&&!picked('mine').length)$('mine-'+ROLES.indexOf(role)).checked=true}
+ $('ftitle').textContent=a?'Edita tu anuncio':'Tu anuncio';$('send').textContent=a?'Guardar':'Publicar';say('');touched.server=touched.rank=a?1:0;$('hint').textContent='';if(!a)autofill();preview();$('post').showModal()}
+all('[data-open]').forEach(b=>b.onclick=openPost);all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('form').addEventListener('input',preview);$('form').addEventListener('change',preview);
+all('.quick button').forEach(b=>b.onclick=()=>{$('p-when').value=b.textContent;$('p-when').dispatchEvent(new Event('input',{bubbles:true}))});
+const reset=()=>{role='';fit=false;FS.forEach(i=>{$(i).value='';store.set(i,'')});draw()};
+$('map').onclick=e=>{const b=e.target.closest('.tok');if(b){role=role===b.dataset.r?'':b.dataset.r;draw()}};
+FS.forEach(i=>$(i).onchange=()=>{store.set(i,$(i).value);draw()});$('f-clear').onclick=reset;$('f-fit').onclick=()=>{fit=!fit;draw()};
+// Clave secreta de este navegador: permite editar tu anuncio sin registrarte
+const token=(()=>{let t=store.get('token');if(!/^[a-f0-9]{64}$/.test(t)){t=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('token',t)}return t})();
+async function api(path,method='GET',body){
+ const r=await fetch('/api/'+path,{method,headers:{'x-token':token,...(body&&{'content-type':'application/json'})},body:body&&JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'No se pudo conectar. Prueba otra vez.'),{shown:1});return j}
+const why=e=>e.shown?e.message:'No se pudo conectar. Prueba otra vez.';
+const take=d=>{me=d.me;ads=d.ads;joins=d.joins;state='ok';draw()};
+let turn=0;const refresh=async()=>{const n=++turn;try{const d=await api('ads');if(n===turn)take(d)}catch(e){console.error(e);if(state!=='ok'){state='off';draw()}}};
+$('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a,id=b.dataset.id;
+ if(k==='copy')return clip(b.dataset.v,'Riot ID copiado. Agrégalo desde el cliente.');
+ if(k==='new'||k==='edit')return openPost();if(k==='clear')return reset();
+ if(k==='join'){target=id;const a=ads.find(x=>x.id===id);if(!a)return;const my=mineAd(),w=arr(a.want);$('jto').textContent=`${a.riot} verá tu Riot ID en su anuncio.`;$('j-role').innerHTML=opts(w);
+  $('j-riot').value=my?.riot||store.get('riot');const p=w.includes(role)?role:w.find(r=>arr(my?.mine).includes(r));if(p)$('j-role').value=p;$('jsay').textContent='';$('join').showModal();return}
+ if(k==='del'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Retirar ya?';return}
+ b.disabled=true;
+ try{if(k==='del'){turn++;take(await api('ads','DELETE'));toast('Anuncio retirado')}
+  if(k==='leave'){await api('joins','DELETE',{id});await refresh();toast('Ya no estás apuntado')}}catch(x){console.error(x);b.disabled=false;toast(why(x))}};
+$('jform').onsubmit=async e=>{e.preventDefault();const riot=$('j-riot').value.trim();
+ if(!okRiot(riot)){$('jsay').textContent='Escribe tu Riot ID completo: Nombre#TAG.';return}
+ $('jsend').disabled=true;try{await api('joins','POST',{id:target,riot,role:$('j-role').value});await refresh();store.set('riot',riot);$('join').close();toast('Apuntado. Agrégale también desde el cliente.')}
+ catch(x){console.error(x);$('jsay').textContent=why(x)}$('jsend').disabled=false};
+$('copy').onclick=()=>{const a=check();if(a)clip(`Busco ${a.want.join(', ')} para ${a.mode} (${a.server}, ${a.rank}). Juego de ${a.mine.join(', ')}.${a.when?' '+a.when+'.':''} Voz: ${a.voice}.${a.msg?' '+a.msg:''}\nRiot ID: ${a.riot}`,'Anuncio copiado')};
+$('form').onsubmit=async e=>{e.preventDefault();const a=check();if(!a)return;
+ $('send').disabled=true;try{turn++;take(await api('ads','POST',a));store.set('riot',a.riot);store.set('known',JSON.stringify({...known(),[norm(a.riot)]:{server:a.server,rank:a.rank}}));$('form').reset();$('post').close();reset();toast('Publicado. Ya estás en el tablón.');$('head').scrollIntoView({block:'start'})}catch(x){console.error(x);say(why(x))}$('send').disabled=false};
+draw();
+refresh();
+const idle=()=>!document.hidden&&!document.querySelector('[data-sure]');
+setInterval(()=>{if(idle())refresh()},20000);document.addEventListener('visibilitychange',()=>{if(idle())refresh()});
+}
+</script>
+</body></html>
