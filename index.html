@@ -80,11 +80,17 @@ main{padding-block:20px 110px}
 .champ b{font-size:15px;line-height:1.2;background:var(--sand);color:#3b2c06;border-radius:10px 10px 10px 2px;padding:6px 11px;margin-bottom:20px;overflow-wrap:anywhere}
 @keyframes hop{0%,52%,100%{transform:none}8%{transform:scale(1.07,.92)}22%{transform:translateY(-13px) scale(.96,1.05) rotate(-4deg)}36%{transform:scale(1.06,.94)}44%{transform:translateY(-3px)}}
 @keyframes sway{0%,100%{transform:scale(var(--z,1.08)) rotate(-3deg)}50%{transform:scale(calc(var(--z,1.08) + .08)) rotate(3deg)}}
+.fit.hot{background:var(--coral);color:#2b0d05}.apps .ro{flex:none;display:flex;gap:6px}.apps .ro button{padding:6px 11px}
+#matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:12px 0 26px}#matches:empty{display:none}#matches h2{grid-column:1/-1}
+.mt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:2px solid var(--coral);background:linear-gradient(120deg,#4a2a22,#17362d 60%)}.mt>div{flex:1}.mt b{display:block;overflow-wrap:anywhere;line-height:1.25}.mt small{font-size:14px;color:var(--soft)}.mt button{padding:8px 12px;flex:none}
+.mt .x{width:44px;padding:0;background:none;border-color:transparent}
+.fc{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--seat);display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;color:var(--sand)}
 .skel{height:250px;border-radius:20px;background:var(--seat);animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.5}}
 .dock{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:2}.dock button{width:100%;min-height:52px;font-size:18px}
 @media(min-width:761px){.dock{display:none}main{padding-block:40px 64px}}
 </style>
 <main class="band"><div class="in">
+<section id="matches" aria-label="Tus matches"></section>
 <h2 id="head">Buscan gente ahora</h2>
 <div class="bar"><button type="button" id="f-fit" aria-pressed="false" hidden>Encajan conmigo</button>
 <select id="f-server" aria-label="Servidor"></select><select id="f-mode" aria-label="Modo"></select><select id="f-rank" aria-label="Rango"></select>
@@ -146,6 +152,17 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 <dialog id="join" aria-labelledby="jt"><div class="dh"><h2 id="jt">Me apunto</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <form class="f" id="jform" novalidate><p id="jto"></p><label class="l">Tu Riot ID<input id="j-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
 <label class="l">Jugaré de<select id="j-role"></select></label><p class="err" id="jsay" role="alert"></p><button class="go" id="jsend">Apuntarme</button></form></dialog>
+<style>
+#match{width:min(440px,100vw - 32px);background:radial-gradient(90% 60% at 50% 30%,#a8432c,#4a2a22 55%,#0c211c);text-align:center;overflow:hidden}
+#match .mi{position:relative;padding:34px 20px 22px;display:grid;gap:14px;justify-items:center}#match h2{font-size:52px;animation:pop .6s .45s both cubic-bezier(.2,1.6,.4,1)}
+.pair{display:flex;justify-content:center;height:128px}.pair .fc{width:124px;height:124px;font-size:60px;border:5px solid #fffdf2;box-shadow:0 10px 24px #0008}.pair .fc:first-child{animation:inl .55s both cubic-bezier(.3,1.4,.5,1);margin-right:-10px;z-index:1}.pair .fc:last-child{animation:inr .55s both cubic-bezier(.3,1.4,.5,1);margin-left:-10px}
+#mwho{font-size:28px;font-weight:700;overflow-wrap:anywhere;line-height:1.15}#match .acts{width:100%;margin-top:6px}
+.cf i{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;animation:fall 2.6s linear both}
+@keyframes inl{from{transform:translateX(-160px) rotate(-40deg)}to{transform:rotate(-6deg)}}@keyframes inr{from{transform:translateX(160px) rotate(40deg)}to{transform:rotate(6deg)}}@keyframes pop{from{transform:scale(0)}to{transform:none}}@keyframes fall{to{transform:translateY(560px) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
+<dialog id="match" aria-labelledby="mh"><div class="cf" id="conf" aria-hidden="true"></div><div class="mi"><div class="pair" id="mpair"></div><h2 id="mh">¡Es un match!</h2><p>Os habéis apuntado los dos. Agrégale en el cliente y a jugar.</p><p id="mwho"></p>
+<div class="acts"><button type="button" data-close>Seguir mirando</button><button type="button" class="go" id="mcopy">Copiar Riot ID</button></div></div></dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -213,18 +230,31 @@ const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4));return m<1?'aho
 let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4200)};
 const clip=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('No se pudo copiar: '+t)}};
 const fits=(a,b)=>!!b&&a.id!==me&&a.server===b.server&&a.mode===b.mode&&arr(a.want).some(r=>arr(b.mine).includes(r))&&arr(b.want).some(r=>arr(a.mine).includes(r));
-const appsFor=id=>Object.entries(joins).flatMap(([u,j])=>{const x=j.list?.[id];return x&&u!==id&&Date.now()-x.at<LIFE?[x]:[]});
+const appsFor=id=>Object.entries(joins).flatMap(([u,j])=>{const x=j.list?.[id];return x&&u!==id&&Date.now()-x.at<LIFE?[{...x,uid:u}]:[]});
 let champs=[],CV='',champ='';
 const byId=id=>champs.find(c=>c.id===id),icon=c=>`https://ddragon.leagueoflegends.com/cdn/${CV}/img/champion/${c.img}`,chibi=c=>c.chibi?`https://ddragon.leagueoflegends.com/cdn/${CV}/img/tft-tactician/${c.chibi}`:icon(c);
 const champHead=a=>{const c=byId(a.champ);return c?`<div class="champ"><div class="por${c.chibi?' ch':''}"><span><img src="${esc(chibi(c))}" data-f="${esc(icon(c))}" alt="${esc(c.name)}" width="96" height="96"></span></div><b>${a.ctype==='play'?'Con ganas de jugar':'Main'} ${esc(c.name)}</b></div>`:''};
+const joinOf=(u,ad)=>{const x=joins[u]?.list?.[ad];return x&&Date.now()-x.at<LIFE?x:null},isMatch=u=>!!me&&!!joinOf(me,u)&&!!joinOf(u,me);
+const matches=()=>me?Object.keys(joins[me]?.list||{}).filter(isMatch).map(u=>({uid:u,...joinOf(u,me),since:Math.max(joinOf(me,u).at,joinOf(u,me).at)})).sort((a,b)=>b.since-a.since):[];
+const face=(u,riot)=>{const c=byId(ads.find(a=>a.id===u)?.champ);return c?`<img class="fc" src="${esc(chibi(c))}" data-f="${esc(icon(c))}" alt="${esc(c.name)}">`:`<span class="fc" aria-hidden="true">${esc([...String(riot||'?')][0].toUpperCase())}</span>`};
+let mnow='';
+function drawMatches(){const M=matches(),h=M.length?`<h2>Tus matches</h2>`+M.map(m=>`<div class="mt">${face(m.uid,m.riot)}<div><b>${esc(m.riot)}</b><small>Juega de ${esc(m.role)}, ${ago(m.since)}</small></div><button class="go" data-a="copy" data-v="${esc(m.riot)}">Copiar</button><button class="x" data-a="leave" data-id="${esc(m.uid)}" aria-label="Deshacer match con ${esc(m.riot)}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`).join(''):'';
+ if(h!==mnow){mnow=h;$('matches').innerHTML=h}
+ if(document.querySelector('dialog[open]'))return;
+ let seen=[];try{seen=JSON.parse(store.get('matches')||'[]')}catch{}
+ const n=M.find(m=>!seen.includes(m.uid+m.since));if(!n)return;
+ store.set('matches',JSON.stringify([...seen,n.uid+n.since].slice(-60)));
+ $('mpair').innerHTML=face(me,mineAd()?.riot||joinOf(me,n.uid).riot)+face(n.uid,n.riot);$('mwho').textContent=n.riot;$('mcopy').onclick=()=>clip(n.riot,'Riot ID copiado. Agrégalo desde el cliente.').then(()=>$('match').close());
+ $('conf').innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff7352','#f3dfa8','#8fd6bd','#fffdf2'][i%4]};animation-delay:${(i*13%50)/40}s"></i>`).join('');$('match').showModal()}
+$('match').addEventListener('close',()=>drawMatches());
 function card(a,o={}){
  const [n,t]=String(a.riot||'TuNombre#TAG').split('#'),mi=arr(a.mine),wa=arr(a.want),own=!o.demo&&a.id===me,joined=!!joins[me]?.list?.[a.id],ap=own?appsFor(a.id):[];
- return `<article class="ad${own?' own':''}${byId(a.champ)?' hasc':''}">${o.tag?`<div class="tag">${o.tag}</div>`:''}${champHead(a)}${o.fit?'<div class="fit">Encajáis</div>':''}
+ return `<article class="ad${own?' own':''}${byId(a.champ)?' hasc':''}">${o.tag?`<div class="tag">${o.tag}</div>`:''}${champHead(a)}${!own&&!o.demo&&isMatch(a.id)?'<div class="fit hot">Match</div>':!own&&!o.demo&&joinOf(a.id,me)?'<div class="fit hot">Se ha apuntado a tu anuncio</div>':o.fit?'<div class="fit">Encajáis</div>':''}
  <div class="who">${gem(a.rank)}<div><h3>${esc(n)}<span>#${esc(t)}</span></h3><small>${esc(a.rank)} en ${esc(a.server)}, ${own?'tu anuncio, ':''}${ago(a.at)}</small></div></div>
  <ul class="seats">${ROLES.map((r,i)=>{const m=mi.includes(r),w=wa.includes(r);return `<li class="${m?'m':''} ${w?'w':''}"><div>${ICON[i]}</div>${r}<br>${m&&w?'Yo o tú':w?'Falta':m?'Yo':''}</li>`}).join('')}</ul>
  <p class="sum"><b>${esc(a.mode)}</b>${a.when?`, ${esc(a.when)}`:''}<br><span>Voz: ${esc(a.voice)}</span></p>${a.msg?`<p class="msg">${esc(a.msg)}</p>`:''}
- ${o.demo?'':own?`<div class="apps"><b>${ap.length?(ap.length===1?'1 persona se ha apuntado':ap.length+' personas se han apuntado'):'Aún no se ha apuntado nadie'}</b>${ap.map(x=>`<div><span>${esc(x.riot)}, ${esc(x.role)}</span><button data-a="copy" data-v="${esc(x.riot)}">Copiar</button></div>`).join('')}</div><div class="acts"><button data-a="edit">Editar</button><button data-a="del">Retirar</button></div>`
- :`<div class="acts"><button data-a="copy" data-v="${esc(a.riot)}">Copiar ID</button>${joined?`<button data-a="leave" data-id="${esc(a.id)}">Desapuntarme</button>`:`<button class="go" data-a="join" data-id="${esc(a.id)}">Me apunto</button>`}</div>`}</article>`}
+ ${o.demo?'':own?`<div class="apps"><b>${ap.length?(ap.length===1?'1 persona se ha apuntado':ap.length+' personas se han apuntado'):'Aún no se ha apuntado nadie'}</b>${ap.map(x=>`<div><span><b>${esc(x.riot)}</b><br>${esc(x.role)}</span><div class="ro"><button data-a="copy" data-v="${esc(x.riot)}">Copiar</button>${isMatch(x.uid)?'':`<button class="go" data-a="accept" data-id="${esc(x.uid)}">Hacer match</button>`}</div></div>`).join('')}</div><div class="acts"><button data-a="edit">Editar</button><button data-a="del">Retirar</button></div>`
+ :`<div class="acts"><button data-a="copy" data-v="${esc(a.riot)}">Copiar ID</button>${joined?`<button data-a="leave" data-id="${esc(a.id)}">Desapuntarme</button>`:`<button class="go" data-a="join" data-id="${esc(a.id)}">${joinOf(a.id,me)?'Hacer match':'Me apunto'}</button>`}</div>`}</article>`}
 const live=()=>ads.filter(a=>Date.now()-a.at<LIFE),mineAd=()=>live().find(a=>a.id===me);
 const DEMO={riot:'TuNombre#EUW',rank:'Oro',server:'EUW',mode:'SoloQ en dúo',mine:['Mid'],want:['Jungla'],when:'Por las noches',voice:'Discord',msg:'Busco jungla tranquilo para subir juntos.',at:Date.now()};
 function draw(){
@@ -242,6 +272,7 @@ function draw(){
  :!V.length?msg('Nadie encaja con esos filtros','Quita alguno, o publica tu anuncio para que te encuentren a ti.','<button data-a="clear">Quitar filtros</button>')
  :V.map(a=>card(a,{fit:fits(a,my)})).join('');
  if(h!==last){last=h;$('list').innerHTML=h}
+ drawMatches();
 }
 const form=()=>({riot:$('p-riot').value.trim(),server:$('p-server').value,rank:$('p-rank').value,mode:MODES.find((_,i)=>$('mode-'+i).checked)||MODES[0],mine:picked('mine'),want:picked('want'),when:$('p-when').value.trim(),voice:$('p-voice').value,msg:$('p-msg').value.trim(),champ,ctype:$('ct-play').checked?'play':'main'});
 const preview=()=>$('preview').innerHTML=card({...form(),at:Date.now()},{demo:1});
@@ -296,15 +327,17 @@ let turn=0;const refresh=async()=>{const n=++turn;try{const d=await api('ads');i
 $('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a,id=b.dataset.id;
  if(k==='copy')return clip(b.dataset.v,'Riot ID copiado. Agrégalo desde el cliente.');
  if(k==='new'||k==='edit')return openPost();if(k==='clear')return reset();
- if(k==='join'){target=id;const a=ads.find(x=>x.id===id);if(!a)return;const my=mineAd(),w=arr(a.want);$('jto').textContent=`${a.riot} verá tu Riot ID en su anuncio.`;$('j-role').innerHTML=opts(w);
+ if(k==='join'&&!joinOf(id,me)){target=id;const a=ads.find(x=>x.id===id);if(!a)return;const my=mineAd(),w=arr(a.want);$('jto').textContent=`${a.riot} verá tu Riot ID en su anuncio.`;$('j-role').innerHTML=opts(w);
   $('j-riot').value=my?.riot||store.get('riot');const p=w.includes(role)?role:w.find(r=>arr(my?.mine).includes(r));if(p)$('j-role').value=p;$('jsay').textContent='';$('join').showModal();return}
  if(k==='del'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Retirar ya?';return}
  b.disabled=true;
- try{if(k==='del'){turn++;take(await api('ads','DELETE'));toast('Anuncio retirado')}
+ try{if(k==='accept'||k==='join'){const my=mineAd(),them=joinOf(id,me);await api('joins','POST',{id,riot:my?.riot||store.get('riot'),role:arr(my?.mine).find(x=>x!==them.role)||arr(my?.mine)[0]||'Top'});await refresh()}
+  if(k==='del'){turn++;take(await api('ads','DELETE'));toast('Anuncio retirado')}
   if(k==='leave'){await api('joins','DELETE',{id});await refresh();toast('Ya no estás apuntado')}}catch(x){console.error(x);b.disabled=false;toast(why(x))}};
+$('matches').onclick=$('list').onclick;
 $('jform').onsubmit=async e=>{e.preventDefault();const riot=$('j-riot').value.trim();
  if(!okRiot(riot)){$('jsay').textContent='Escribe tu Riot ID completo: Nombre#TAG.';return}
- $('jsend').disabled=true;try{await api('joins','POST',{id:target,riot,role:$('j-role').value});await refresh();store.set('riot',riot);$('join').close();toast('Apuntado. Agrégale también desde el cliente.')}
+ $('jsend').disabled=true;try{await api('joins','POST',{id:target,riot,role:$('j-role').value});store.set('riot',riot);$('join').close();await refresh();if(!isMatch(target))toast('Apuntado. Si te corresponde, saltará el match.')}
  catch(x){console.error(x);$('jsay').textContent=why(x)}$('jsend').disabled=false};
 $('copy').onclick=()=>{const a=check();if(a)clip(`Busco ${a.want.join(', ')} para ${a.mode} (${a.server}, ${a.rank}). Juego de ${a.mine.join(', ')}.${byId(a.champ)?` ${a.ctype==='play'?'Con ganas de jugar':'Main'} ${byId(a.champ).name}.`:''}${a.when?' '+a.when+'.':''} Voz: ${a.voice}.${a.msg?' '+a.msg:''}\nRiot ID: ${a.riot}`,'Anuncio copiado')};
 $('form').onsubmit=async e=>{e.preventDefault();const a=check();if(!a)return;
@@ -313,7 +346,8 @@ draw();
 refresh();
 api('champs').then(d=>{CV=d.v;champs=d.list;draw()}).catch(e=>console.error(e)).finally(()=>{listChamps();if($('post').open){const a=mineAd();if(a?.champ||champ)setChamp(champ||a.champ)}});
 const idle=()=>!document.hidden&&!document.querySelector('[data-sure]');
-setInterval(()=>{if(idle())refresh()},20000);document.addEventListener('visibilitychange',()=>{if(idle())refresh()});
+// Con anuncio o candidaturas se mira más a menudo, para que el match salte a los dos casi a la vez
+let tick=0;setInterval(()=>{if(idle()&&(++tick%3===0||mineAd()||Object.keys(joins).length))refresh()},8000);document.addEventListener('visibilitychange',()=>{if(idle())refresh()});
 }
 </script>
 </body></html>
