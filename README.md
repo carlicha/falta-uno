@@ -1,11 +1,11 @@
 # Falta uno
 
-Tablón para encontrar dúo o equipo de League of Legends. Página estática (`index.html`) y tres funciones en `api/`. Sin dependencias.
+Tablón para encontrar dúo o equipo de League of Legends. Página estática (`index.html`) y tres funciones en `api/`.
 
 ## Ponerla en marcha en Vercel
 
 1. En Vercel, **Add New > Project** e importa este repositorio. Framework: **Other**. Pulsa **Deploy**.
-2. En el proyecto, abre **Storage**, crea una base **Upstash Redis** (plan gratis) y conéctala al proyecto. Vercel añade solo `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
+2. En el proyecto, abre **Storage**, crea una base **Redis** (Upstash u otro proveedor, plan gratis) y conéctala al proyecto. Vercel añade solo sus variables.
 3. En **Deployments**, vuelve a desplegar para que la web lea esas variables.
 
 ## Rango y servidor automáticos (opcional)

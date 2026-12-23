@@ -1,1 +1,1 @@
-{ "name": "falta-uno", "private": true, "type": "module", "engines": { "node": ">=20" } }
+{"name":"falta-uno","private":true,"type":"module","engines":{"node":">=20"},"dependencies":{"redis":"^5.12.5"}}
