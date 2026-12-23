@@ -5,6 +5,9 @@
 <meta name="description" content="Encuentra dúo o equipo para jugar al LoL: toca tu posición, mira quién la busca y apúntate.">
 <meta property="og:title" content="Falta uno">
 <meta property="og:description" content="Encuentra dúo o equipo para jugar al LoL.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="theme-color" content="#0c211c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
@@ -25,7 +28,8 @@ button:active{transform:translateY(2px)}button:hover{filter:brightness(1.05)}but
 <style>
 .hero{background:radial-gradient(80% 75% at 68% 42%,#3b7a5c,#1b4c3e 50%,#0c2a23 82%);color:#f3f7ea;padding-block:14px 20px;overflow:hidden;position:relative;isolation:isolate}.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));z-index:-1}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.logo{font-size:28px;display:flex;align-items:center;gap:10px}
+.tb{display:flex;gap:8px;flex:none}#topgo{white-space:nowrap}#acc{width:46px;padding:0;background:#0e3b33;border-color:#4d8574;color:#f3f7ea}#acc.on{background:var(--mine);color:var(--onmine)}
+.logo{white-space:nowrap;font-size:clamp(22px,6.4vw,28px);display:flex;align-items:center;gap:10px}
 .hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 40px;align-items:center}
 .hero h1{font-size:clamp(42px,6.4vw,52px);max-width:none;text-wrap:balance}
 .hero .lead{font-size:18px;margin:12px 0 0;max-width:36ch;color:#d5e6d6}
@@ -42,7 +46,7 @@ button:active{transform:translateY(2px)}button:hover{filter:brightness(1.05)}but
 </style>
 <header class="band hero"><div class="in">
 <div class="top"><div class="logo"><svg width="58" height="20" viewBox="0 0 58 20" aria-hidden="true"><g fill="#8fd6bd"><circle cx="6" cy="10" r="4.5"/><circle cx="17" cy="10" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="39" cy="10" r="4.5"/></g><circle cx="50" cy="10" r="5" fill="none" stroke="#ff7352" stroke-width="2.4" stroke-dasharray="3.6 2.1"/></svg>Falta uno</div>
-<button class="go" type="button" data-open>Publicar</button></div>
+<div class="tb"><button type="button" id="acc" aria-label="Avisos y cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15ZM10 21h4"/></svg></button><button class="go" type="button" id="topgo">Publicar</button></div></div>
 <div class="grid"><div><h1>Tu equipo te está buscando</h1>
 <p class="lead">Toca tu posición en el mapa y verás quién la necesita para jugar al LoL.</p>
 <p class="count" id="count" role="status">Cargando anuncios…</p></div>
@@ -85,25 +89,32 @@ main{padding-block:20px 110px}
 .mt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:2px solid var(--coral);background:linear-gradient(120deg,#4a2a22,#17362d 60%)}.mt>div{flex:1}.mt b{display:block;overflow-wrap:anywhere;line-height:1.25}.mt small{font-size:14px;color:var(--soft)}.mt button{padding:8px 12px;flex:none}
 .mt .x{width:44px;padding:0;background:none;border-color:transparent}
 .fc{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--seat);display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;color:var(--sand)}
+.bdg{display:flex;flex-wrap:wrap;gap:6px}.bdg span{font-size:14px;line-height:1.2;padding:5px 9px;border-radius:8px;background:var(--seat)}.bdg .k{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.bdg .now{background:#d6f5c8;color:#123a12;font-weight:700;display:flex;align-items:center;gap:6px}.bdg .now::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f9d3c;animation:p 1s infinite alternate}
+.ad.pin{outline:3px solid var(--coral)}.more{position:absolute;right:8px;top:8px;width:44px;padding:0;background:none;border-color:transparent;color:var(--soft)}.hasc .more{top:4px}.who h3{padding-right:26px}
+.acts>*{flex:1 1 auto}.acts .ico,.ro .ico{flex:none;width:46px;padding:0}.sw{width:100%}.sw[aria-pressed=true]{background:#d6f5c8;border-color:#d6f5c8;color:#123a12}
+.warn{background:#5a2a1c;border-radius:10px;padding:10px 12px;font-size:15px}
+#inbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:12px 0 26px}#inbox:empty{display:none}#inbox h2{grid-column:1/-1}
+.mt{flex-wrap:wrap}.mt .ro{flex:1 0 100%;display:flex;gap:8px}.mt .ro button{flex:1}.mt.q{border-color:var(--line);background:var(--panel)}.mt.q small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mt.new{border-color:var(--coral)}
 .skel{height:250px;border-radius:20px;background:var(--seat);animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.5}}
-.dock{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:2}.dock button{width:100%;min-height:52px;font-size:18px}
+.dock{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:2}.dock[hidden]{display:none}.dock button{width:100%;min-height:52px;font-size:18px}
 @media(min-width:761px){.dock{display:none}main{padding-block:40px 64px}}
 </style>
 <main class="band"><div class="in">
 <section id="matches" aria-label="Tus matches"></section>
+<section id="inbox" aria-label="Mensajes"></section>
 <h2 id="head">Buscan gente ahora</h2>
-<div class="bar"><button type="button" id="f-fit" aria-pressed="false" hidden>Encajan conmigo</button>
-<select id="f-server" aria-label="Servidor"></select><select id="f-mode" aria-label="Modo"></select><select id="f-rank" aria-label="Rango"></select>
+<div class="bar"><button type="button" id="f-now" aria-pressed="false">Disponibles ahora</button><button type="button" id="f-team" aria-pressed="false">Equipos de 5</button><button type="button" id="f-fit" aria-pressed="false" hidden>Encajan conmigo</button>
+<select id="f-server" aria-label="Servidor"></select><select id="f-mode" aria-label="Modo"></select><select id="f-rank" aria-label="Rango"></select><select id="f-tag" aria-label="Estilo"></select>
 <button id="f-clear" type="button" hidden>Quitar filtros</button></div>
 <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </div></main>
 <style>footer{background:var(--pine);color:#d5e6d6;font-size:14px;padding-block:28px}footer p{max-width:80ch}footer p+p{margin-top:10px}footer b{color:#fff}@media(max-width:760px){footer{padding-bottom:96px}}</style>
 <footer class="band"><div class="in"><p><b>Nadie necesita tu contraseña para jugar contigo.</b> Si alguien te la pide, no es un compañero.</p>
-<p>Tu anuncio deja de verse a los 3 días. Guardamos una clave en tu navegador para que solo tú puedas editarlo.</p><p>Falta uno es una versión provisional. No está respaldada por Riot Games ni refleja sus opiniones o las de quienes producen o gestionan sus propiedades. Riot Games y League of Legends son marcas de Riot Games, Inc.</p></div></footer>
-<div class="dock"><button class="go" type="button" data-open>Publicar mi anuncio</button></div>
+<p>Los anuncios y los mensajes dejan de verse a los 3 días. Los mensajes no van cifrados: no escribas en ellos datos personales. Guardamos una clave en tu navegador para que solo tú puedas editar tu anuncio y una huella de tu conexión para frenar el spam.</p><p>Falta uno es una versión provisional. No está respaldada por Riot Games ni refleja sus opiniones o las de quienes producen o gestionan sus propiedades. Riot Games y League of Legends son marcas de Riot Games, Inc.</p></div></footer>
+<div class="dock" id="dock"><button class="go" type="button" data-open>Publicar mi anuncio</button></div>
 
 <style>
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(980px,100vw - 32px);max-width:none;max-height:min(92dvh,900px);border-radius:24px;overflow:auto;overscroll-behavior:contain}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(980px,100vw - 32px);max-width:none;max-height:min(92dvh,900px);border-radius:24px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:80px 90px}
 dialog::backdrop{background:#04120fcc}
 .dh{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 20px}.dh h2{font-size:32px}
 .dh button{width:46px;padding:0;border-radius:50%}
@@ -123,6 +134,10 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 .cl button{flex-direction:column;gap:4px;padding:6px 2px;font-size:13px;font-weight:600;line-height:1.15;border-color:transparent;background:none;min-height:84px;justify-content:flex-start;overflow-wrap:anywhere}.cl button[aria-pressed=true]{background:var(--mine);color:var(--onmine)}
 .cl img{width:50px;height:50px;border-radius:10px;background:var(--seat)}.cl p{grid-column:1/-1;padding:10px;color:var(--soft)}
 .sel{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:var(--panel);border:1.5px solid var(--mine)}.sel img{width:52px;height:52px;border-radius:10px}.sel b{flex:1}
+.tg input:disabled+span{opacity:.45}.note2{font-size:14px;color:var(--soft);margin-top:6px}
+#me,#rep,#dm,#kud{width:min(480px,100vw - 32px)}.bx{padding:4px 20px 22px;display:grid;gap:14px}.bx section{display:grid;gap:8px}.bx section+section{border-top:1.5px solid var(--line);padding-top:16px}.bx h3{font-size:24px}.bx p{color:var(--soft);font-size:15px}.bx .err{color:var(--hot)}.bx .row{display:flex;gap:8px}.bx .row>*{flex:1}.bx input,.bx textarea{width:100%}.bx .pick input{width:100%}
+#code{font:800 38px "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--sand);text-align:center}#code:empty{display:none}
+.th{display:grid;gap:8px}.th div{max-width:84%;padding:9px 13px;border-radius:14px 14px 14px 3px;background:var(--panel);overflow-wrap:anywhere;white-space:pre-line}.th .me{justify-self:end;background:var(--mine);color:var(--onmine);border-radius:14px 14px 3px 14px}.th small{display:block;font-size:13px;opacity:.75}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quick button{min-height:44px;font-size:14px;font-weight:600;padding:4px 12px}
 #hint{font-size:14px;color:var(--mine);font-weight:600;margin-top:6px}#hint:empty{display:none}.err{color:var(--hot);font-weight:700}
 .df{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;z-index:3}.df p{flex:1 0 100%}.df p:empty{display:none}.df button{flex:1}
@@ -135,20 +150,32 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bot
 <div class="w2"><label class="l">Riot ID<input id="p-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint"></label><p id="hint" role="status"></p></div>
 <label class="l">Servidor<select id="p-server"></select></label>
 <label class="l">Rango<select id="p-rank"></select></label>
-<fieldset class="w2"><legend>Yo juego de</legend><div class="pick five" id="p-mine"></div></fieldset>
-<fieldset class="w2"><legend>Me falta</legend><div class="pick five" id="p-want"></div></fieldset>
-<fieldset class="w2"><legend>Modo</legend><div class="pick" id="p-mode"></div></fieldset>
+<fieldset class="w2"><legend>Modo</legend><div class="pick" id="p-mode"></div>
+<div class="pick tg" id="teambox" style="margin-top:8px" hidden><label><input type="checkbox" id="p-team"><span>Busco equipo completo, de 5</span></label></div></fieldset>
+<fieldset class="w2"><legend id="lmine">Yo juego de</legend><div class="pick five" id="p-mine"></div></fieldset>
+<fieldset class="w2"><legend id="lwant">Me falta</legend><div class="pick five" id="p-want"></div></fieldset>
 <fieldset class="w2"><legend>Campeón <span style="font-weight:400;color:var(--soft)">(opcional)</span></legend>
 <div class="sel" id="csel" hidden><img id="cimg" alt="" width="52" height="52"><b id="cname"></b><button type="button" id="cdel">Cambiar</button></div>
 <div id="cbox"><input id="p-champ" type="search" placeholder="Escribe para buscar: amu, lee…" aria-label="Buscar campeón" aria-controls="clist" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><div class="cl" id="clist" role="group" aria-label="Campeones"><p>Cargando campeones…</p></div></div>
 <div class="pick" id="ctype" style="margin-top:8px" hidden><label><input type="radio" name="ctype" id="ct-main" checked><span>Es mi main</span></label><label><input type="radio" name="ctype" id="ct-play"><span>Tengo ganas de jugarlo</span></label></div></fieldset>
+<fieldset class="w2"><legend>Estilo <span style="font-weight:400;color:var(--soft)">(hasta 3)</span></legend><div class="pick tg" id="p-tags"></div></fieldset>
 <label class="l w2">Voz<select id="p-voice"><option>Discord</option><option>Chat del juego</option><option>Me da igual</option></select></label>
 <div class="w2"><label class="l">Cuándo juego<input id="p-when" maxlength="60" placeholder="Por ejemplo, de 22:00 a 01:00"></label>
 <div class="quick"><button type="button">Ahora mismo</button><button type="button">Por las tardes</button><button type="button">Por las noches</button><button type="button">Fines de semana</button></div></div>
+<div class="pick w2"><label><input type="checkbox" id="p-now"><span>Disponible ahora, durante 1 hora</span></label></div>
 <label class="l w2">Mensaje<textarea id="p-msg" rows="3" maxlength="240" placeholder="Campeones que juegas, qué tipo de compañero buscas…"></textarea></label>
 </form><div class="pre"><b>Así se verá</b><div id="preview"></div><p>Tu Riot ID lo verá cualquiera que abra la página. El anuncio se retira solo a los 3 días y se edita desde este mismo navegador.</p></div></div>
 <div class="df"><p class="err" id="say" role="alert"></p><button type="button" id="copy">Copiar texto</button><button class="go" form="form" id="send">Publicar</button></div></dialog>
 
+<dialog id="me" aria-labelledby="meh"><div class="dh"><h2 id="meh">Avisos y cuenta</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="bx">
+<section><h3>Avisos</h3><p id="ptext">Te avisamos cuando alguien se apunte, te escriba o haya match, aunque tengas la web cerrada.</p><button type="button" class="go" id="pbtn">Activar avisos</button></section>
+<section><h3>Usar en otro móvil</h3><p>Lleva tu anuncio y tus matches a otro navegador. Crea aquí un código y escríbelo allí. Vale 10 minutos.</p><p id="code" role="status"></p><div class="row"><button type="button" id="cmake">Crear código</button></div>
+<label style="display:grid;gap:6px;font-weight:700">Tengo un código<input id="cin" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD2345"></label><button type="button" id="cuse">Usar código</button><p class="err" id="cerr" role="alert"></p></section>
+<section id="dsec" hidden><h3>Discord</h3><p id="dtext">Entra con Discord y tendrás tu anuncio en cualquier dispositivo. Solo leemos tu identificador, y los demás verán que tienes cuenta enlazada, no cuál es.</p><button type="button" id="dbtn">Entrar con Discord</button></section>
+<section id="bsec" hidden><h3>Bloqueados</h3><p id="btext"></p><button type="button" id="bbtn">Desbloquear a todos</button></section></div></dialog>
+<dialog id="rep" aria-labelledby="reph"><div class="dh"><h2 id="reph">Reportar</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="bx"><p id="rwho"></p><div class="pick" id="rwhy"></div><p class="err" id="rerr" role="alert"></p><div class="row"><button type="button" id="rblock">Solo bloquear</button><button type="button" class="go" id="rsend">Reportar</button></div></div></dialog>
+<dialog id="dm" aria-labelledby="dmh"><div class="dh"><h2 id="dmh">Mensaje</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><form class="bx" id="dform" novalidate><div class="th" id="thread"></div><label id="driot" style="display:grid;gap:6px;font-weight:700">Tu Riot ID<input id="d-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false"></label><textarea id="d-text" rows="3" maxlength="160" aria-label="Tu mensaje" placeholder="Escribe tu mensaje"></textarea><p id="dleft"></p><p class="err" id="derr" role="alert"></p><button class="go" id="dsend">Enviar</button></form></dialog>
+<dialog id="kud" aria-labelledby="kudh"><div class="dh"><h2 id="kudh">¿Qué tal ha ido?</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><div class="bx"><p id="kwho"></p><div class="pick" id="ktags"></div><p class="err" id="kerr" role="alert"></p><button type="button" class="go" id="ksend">Guardar valoración</button></div></dialog>
 <dialog id="join" aria-labelledby="jt"><div class="dh"><h2 id="jt">Me apunto</h2><button type="button" data-close aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <form class="f" id="jform" novalidate><p id="jto"></p><label class="l">Tu Riot ID<input id="j-riot" maxlength="24" placeholder="Nombre#TAG" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
 <label class="l">Jugaré de<select id="j-role"></select></label><p class="err" id="jsay" role="alert"></p><button class="go" id="jsend">Apuntarme</button></form></dialog>
@@ -172,6 +199,7 @@ const ROLES=['Top','Jungla','Mid','ADC','Support'],SERVERS=['EUW','EUNE','LAN','
 const RANKS=['Sin rango','Hierro','Bronce','Plata','Oro','Platino','Esmeralda','Diamante','Maestro','Gran Maestro','Aspirante'];
 const GEM=['#8a9a92','#6d625c','#b0713f','#a9bac2','#e5b53c','#3fb0a4','#2fa866','#6b95ec','#b065d8','#e04b47','#4fc8ee'];
 const MODES=['SoloQ en dúo','Flex','Normales','ARAM','Clash'],LIFE=3*864e5;
+const STYLE=['Tranquilo','Tryhard','Sin flamear','Para subir','Para echar risas','Dúo fijo'],KUDOS=['Buen rollo','Comunica bien','Juega en equipo','Repetiría'],WHY=['Insultos o acoso','Se hace pasar por otra persona','Spam o boosting','Otro motivo'],TEAMS=['Flex','Clash'];
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON=[
  ic('<path d="M20 4 9.5 14.5M20 4h-4.5L7 12.500M20 4v4.500L11.500 17M5.500 11 13 18.500M8.500 15.500 4 20"/>'),
@@ -184,6 +212,9 @@ const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
 $('f-server').innerHTML='<option value="">Servidor</option>'+opts(SERVERS);$('f-rank').innerHTML='<option value="">Rango</option>'+opts(RANKS);$('f-mode').innerHTML='<option value="">Modo</option>'+opts(MODES);
 $('p-server').innerHTML=opts(SERVERS);$('p-rank').innerHTML=opts(RANKS);
 $('p-mode').innerHTML=MODES.map((m,i)=>`<label><input type="radio" name="mode" id="mode-${i}" value="${m}"${i?'':' checked'}><span>${m}</span></label>`).join('');
+const chip=(id,v,type,name)=>`<label><input type="${type}" id="${id}" ${name?`name="${name}" `:''}value="${v}"><span>${v}</span></label>`;
+$('f-tag').innerHTML='<option value="">Estilo</option>'+opts(STYLE);$('p-tags').innerHTML=STYLE.map((t,i)=>chip('tag-'+i,t,'checkbox')).join('');$('rwhy').innerHTML=WHY.map((t,i)=>chip('why-'+i,t,'radio','why')).join('');$('ktags').innerHTML=KUDOS.map((t,i)=>chip('kud-'+i,t,'checkbox')).join('');
+const BUB=ic('<path d="M4 5h16v11H11l-4.500 4v-4H4Z"/>').replace('<svg ','<svg width="22" height="22" ');
 for(const k of['mine','want'])$('p-'+k).innerHTML=ROLES.map((r,i)=>`<label><input type="checkbox" id="${k}-${i}" value="${r}"><span>${ICON[i]}${r}</span></label>`).join('');
 
 // Claro del bosque: u,v van de 0 a 100; base azul en (0,0), roja en (100,100)
@@ -221,16 +252,19 @@ $('isle').innerHTML=`<defs>${rg('gl','#8ff5d6')}${rg('gb','#7cc9ff')}${rg('gr2',
 const POS=[[10,90],[18,49],[50,50],[72,8],[95,28]];
 $('map').insertAdjacentHTML('beforeend',ROLES.map((r,i)=>{const[x,y]=P(...POS[i]);return `<button type="button" class="tok" data-r="${r}" aria-pressed="false" style="left:${x/7.2}%;top:${y/5.3}%">${ICON[i]}<b>${r}</b><i hidden></i></button>`}).join(''));
 
+let dms=[],given={},info={},nowOnly=false,teamOnly=false,pin='';
 let ads=[],joins={},role='',fit=false,me=null,state='load',target=null,last='';
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const FS=['f-server','f-mode','f-rank'];for(const i of FS){$(i).value=store.get(i);if($(i).selectedIndex<0)$(i).value=''}
+const FS=['f-server','f-mode','f-rank','f-tag'];for(const i of FS){$(i).value=store.get(i);if($(i).selectedIndex<0)$(i).value=''}
 const arr=v=>Array.isArray(v)?ROLES.filter(x=>v.includes(x)):[],picked=k=>ROLES.filter((_,i)=>$(k+'-'+i).checked);
+const free=a=>arr(a.want).filter(r=>!a.seats?.[r]),isNow=a=>a.now>Date.now();
 const okRiot=s=>/^[^#]{3,16}#[^#\s]{3,5}$/.test(s);
 const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/6e4));return m<1?'ahora mismo':m<60?`hace ${m} min`:m<1440?`hace ${Math.floor(m/60)} h`:`hace ${Math.floor(m/1440)} d`};
 let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4200)};
 const clip=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('No se pudo copiar: '+t)}};
-const fits=(a,b)=>!!b&&a.id!==me&&a.server===b.server&&a.mode===b.mode&&arr(a.want).some(r=>arr(b.mine).includes(r))&&arr(b.want).some(r=>arr(a.mine).includes(r));
-const appsFor=id=>Object.entries(joins).flatMap(([u,j])=>{const x=j.list?.[id];return x&&u!==id&&Date.now()-x.at<LIFE?[{...x,uid:u}]:[]});
+const fits=(a,b)=>!!b&&a.id!==me&&a.server===b.server&&a.mode===b.mode&&free(a).some(r=>arr(b.mine).includes(r))&&free(b).some(r=>arr(a.mine).includes(r));
+const appsFor=id=>Object.entries(joins).flatMap(([u,j])=>{const x=j.list?.[id];return x&&u!==id&&Date.now()-x.at<LIFE?[{...x,uid:u}]:[]}).sort((x,y)=>x.at-y.at);
+let pushOn=false;const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 let champs=[],CV='',champ='';
 const byId=id=>champs.find(c=>c.id===id),icon=c=>`https://ddragon.leagueoflegends.com/cdn/${CV}/img/champion/${c.img}`,chibi=c=>c.chibi?`https://ddragon.leagueoflegends.com/cdn/${CV}/img/tft-tactician/${c.chibi}`:icon(c);
 const champHead=a=>{const c=byId(a.champ);return c?`<div class="champ"><div class="por${c.chibi?' ch':''}"><span><img src="${esc(chibi(c))}" data-f="${esc(icon(c))}" alt="${esc(c.name)}" width="96" height="96"></span></div><b>${a.ctype==='play'?'Con ganas de jugar':'Main'} ${esc(c.name)}</b></div>`:''};
@@ -238,7 +272,7 @@ const joinOf=(u,ad)=>{const x=joins[u]?.list?.[ad];return x&&Date.now()-x.at<LIF
 const matches=()=>me?Object.keys(joins[me]?.list||{}).filter(isMatch).map(u=>({uid:u,...joinOf(u,me),since:Math.max(joinOf(me,u).at,joinOf(u,me).at)})).sort((a,b)=>b.since-a.since):[];
 const face=(u,riot)=>{const c=byId(ads.find(a=>a.id===u)?.champ);return c?`<img class="fc" src="${esc(chibi(c))}" data-f="${esc(icon(c))}" alt="${esc(c.name)}">`:`<span class="fc" aria-hidden="true">${esc([...String(riot||'?')][0].toUpperCase())}</span>`};
 let mnow='';
-function drawMatches(){const M=matches(),h=M.length?`<h2>Tus matches</h2>`+M.map(m=>`<div class="mt">${face(m.uid,m.riot)}<div><b>${esc(m.riot)}</b><small>Juega de ${esc(m.role)}, ${ago(m.since)}</small></div><button class="go" data-a="copy" data-v="${esc(m.riot)}">Copiar</button><button class="x" data-a="leave" data-id="${esc(m.uid)}" aria-label="Deshacer match con ${esc(m.riot)}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`).join(''):'';
+function drawMatches(){const M=matches(),h=M.length?`<h2>Tus matches</h2>`+M.map(m=>`<div class="mt">${face(m.uid,m.riot)}<div><b>${esc(m.riot)}</b><small>Juega de ${esc(m.role)}, ${ago(m.since)}</small></div><button class="x" data-a="leave" data-id="${esc(m.uid)}" aria-label="Deshacer match con ${esc(m.riot)}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="ro"><button class="go" data-a="copy" data-v="${esc(m.riot)}">Copiar ID</button><button data-a="dm" data-id="${esc(m.uid)}" data-n="${esc(m.riot)}">Mensaje</button>${Date.now()-m.since>12e5?`<button data-a="kud" data-id="${esc(m.uid)}" data-n="${esc(m.riot)}">${given[m.uid]?'Valorado':'Valorar'}</button>`:''}</div></div>`).join(''):'';
  if(h!==mnow){mnow=h;$('matches').innerHTML=h}
  if(document.querySelector('dialog[open]'))return;
  let seen=[];try{seen=JSON.parse(store.get('matches')||'[]')}catch{}
@@ -246,36 +280,52 @@ function drawMatches(){const M=matches(),h=M.length?`<h2>Tus matches</h2>`+M.map
  store.set('matches',JSON.stringify([...seen,n.uid+n.since].slice(-60)));
  $('mpair').innerHTML=face(me,mineAd()?.riot||joinOf(me,n.uid).riot)+face(n.uid,n.riot);$('mwho').textContent=n.riot;$('mcopy').onclick=()=>clip(n.riot,'Riot ID copiado. Agrégalo desde el cliente.').then(()=>$('match').close());
  $('conf').innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff7352','#f3dfa8','#8fd6bd','#fffdf2'][i%4]};animation-delay:${(i*13%50)/40}s"></i>`).join('');$('match').showModal()}
+let inow='';const readAt=()=>{try{return JSON.parse(store.get('read')||'{}')}catch{return{}}};
+function drawInbox(){const R=readAt(),h=dms.length?'<h2>Mensajes</h2>'+dms.map(d=>{const l=d.msgs[d.msgs.length-1],nw=!l.mine&&l.at>(R[d.uid]||0);return `<div class="mt q${nw?' new':''}">${face(d.uid,d.riot)}<div><b>${esc(d.riot||'Jugador')}${nw?', nuevo':''}</b><small>${l.mine?'Tú: ':''}${esc(l.t)}</small></div><button data-a="dm" data-id="${esc(d.uid)}" data-n="${esc(d.riot||'Jugador')}">Abrir</button></div>`}).join(''):'';
+ if(h!==inow){inow=h;$('inbox').innerHTML=h}if($('dm').open)drawThread()}
+let to=null;const talk=()=>dms.find(d=>d.uid===to.id);
+function drawThread(){const m=talk()?.msgs||[],left=2-m.filter(x=>x.mine).length;$('thread').innerHTML=m.map(x=>`<div class="${x.mine?'me':''}">${esc(x.t)}<small>${ago(x.at)}</small></div>`).join('');
+ $('dleft').textContent=left>1?'Puedes mandarle 2 mensajes.':left===1?'Te queda 1 mensaje.':'Ya le has mandado tus 2 mensajes. Agrégale en el cliente para seguir hablando.';$('d-text').hidden=$('dsend').hidden=left<1;$('driot').hidden=left<1||!!mineAd();
+ if(m.length)store.set('read',JSON.stringify({...readAt(),[to.id]:m[m.length-1].at}))}
+function openDm(id,n){to={id,n};$('dmh').textContent=n;$('derr').textContent='';$('d-text').value='';$('d-riot').value=store.get('riot');drawThread();$('dm').showModal()}
+$('dform').onsubmit=async e=>{e.preventDefault();const text=$('d-text').value.trim(),riot=mineAd()?.riot||$('d-riot').value.trim();if(!okRiot(riot))return $('derr').textContent='Escribe tu Riot ID completo: Nombre#TAG.';if(!text)return $('derr').textContent='Escribe algo.';
+ $('dsend').disabled=true;$('derr').textContent='';try{await api('dm','POST',{id:to.id,text,riot});store.set('riot',riot);$('d-text').value='';await refresh()}catch(x){$('derr').textContent=why(x)}$('dsend').disabled=false};
 $('match').addEventListener('close',()=>drawMatches());
+function badges(a){const b=[];if(isNow(a))b.push('<span class="now">Disponible ahora</span>');if(a.team){const n=arr(a.mine).length+Object.keys(a.seats||{}).length;b.push(`<span>${free(a).length?`Equipo de 5: van ${n}`:'Equipo completo'}</span>`)}
+ for(const t of a.tags||[])if(STYLE.includes(t))b.push(`<span>${esc(t)}</span>`);if(a.ver)b.push('<span class="k">Rango de Riot</span>');if(a.linked)b.push('<span class="k">Con Discord</span>');
+ for(const t of KUDOS)if(a.likes?.[t])b.push(`<span class="k">${t}: ${+a.likes[t]}</span>`);return b.length?`<div class="bdg">${b.join('')}</div>`:''}
 function card(a,o={}){
- const [n,t]=String(a.riot||'TuNombre#TAG').split('#'),mi=arr(a.mine),wa=arr(a.want),own=!o.demo&&a.id===me,joined=!!joins[me]?.list?.[a.id],ap=own?appsFor(a.id):[];
- return `<article class="ad${own?' own':''}${byId(a.champ)?' hasc':''}">${o.tag?`<div class="tag">${o.tag}</div>`:''}${champHead(a)}${!own&&!o.demo&&isMatch(a.id)?'<div class="fit hot">Match</div>':!own&&!o.demo&&joinOf(a.id,me)?'<div class="fit hot">Se ha apuntado a tu anuncio</div>':o.fit?'<div class="fit">Encajáis</div>':''}
+ const [n,t]=String(a.riot||'TuNombre#TAG').split('#'),mi=arr(a.mine),wa=arr(a.want),own=!o.demo&&a.id===me,other=!own&&!o.demo,joined=!!joins[me]?.list?.[a.id],ap=own?appsFor(a.id):[],F=free(a);
+ const seat=(r,i)=>{const m=mi.includes(r),w=wa.includes(r),s=a.seats?.[r];return `<li class="${m||s?'m':''} ${w&&!s?'w':''}"><div>${ICON[i]}</div>${r}<br>${s?esc(s.riot?s.riot.split('#')[0]:'Ocupado'):m&&w?'Yo o tú':w?'Falta':m?(a.team?'Cubierto':'Yo'):''}</li>`};
+ return `<article class="ad${own?' own':''}${byId(a.champ)?' hasc':''}${pin&&a.id===pin?' pin':''}">${o.tag?`<div class="tag">${o.tag}</div>`:''}${other?`<button class="more" data-a="rep" data-id="${esc(a.id)}" data-n="${esc(a.riot)}" aria-label="Reportar o bloquear a ${esc(a.riot)}"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.900"/><circle cx="10" cy="10" r="1.900"/><circle cx="10" cy="16" r="1.900"/></svg></button>`:''}${champHead(a)}${other&&isMatch(a.id)?'<div class="fit hot">Match</div>':other&&joinOf(a.id,me)?'<div class="fit hot">Se ha apuntado a tu anuncio</div>':o.fit?'<div class="fit">Encajáis</div>':''}
  <div class="who">${gem(a.rank)}<div><h3>${esc(n)}<span>#${esc(t)}</span></h3><small>${esc(a.rank)} en ${esc(a.server)}, ${own?'tu anuncio, ':''}${ago(a.at)}</small></div></div>
- <ul class="seats">${ROLES.map((r,i)=>{const m=mi.includes(r),w=wa.includes(r);return `<li class="${m?'m':''} ${w?'w':''}"><div>${ICON[i]}</div>${r}<br>${m&&w?'Yo o tú':w?'Falta':m?'Yo':''}</li>`}).join('')}</ul>
+ ${badges(a)}<ul class="seats">${ROLES.map(seat).join('')}</ul>
  <p class="sum"><b>${esc(a.mode)}</b>${a.when?`, ${esc(a.when)}`:''}<br><span>Voz: ${esc(a.voice)}</span></p>${a.msg?`<p class="msg">${esc(a.msg)}</p>`:''}
- ${o.demo?'':own?`<div class="apps"><b>${ap.length?(ap.length===1?'1 persona se ha apuntado':ap.length+' personas se han apuntado'):'Aún no se ha apuntado nadie'}</b>${ap.map(x=>`<div><span><b>${esc(x.riot)}</b><br>${esc(x.role)}</span><div class="ro"><button data-a="copy" data-v="${esc(x.riot)}">Copiar</button>${isMatch(x.uid)?'':`<button class="go" data-a="accept" data-id="${esc(x.uid)}">Hacer match</button>`}</div></div>`).join('')}</div><div class="acts"><button data-a="edit">Editar</button><button data-a="del">Retirar</button></div>`
- :`<div class="acts"><button data-a="copy" data-v="${esc(a.riot)}">Copiar ID</button>${joined?`<button data-a="leave" data-id="${esc(a.id)}">Desapuntarme</button>`:`<button class="go" data-a="join" data-id="${esc(a.id)}">${joinOf(a.id,me)?'Hacer match':'Me apunto'}</button>`}</div>`}</article>`}
+ ${o.demo?'':own?`${a.review?'<p class="warn">Varias personas han reportado tu anuncio y está oculto hasta que se revise.</p>':''}<div class="apps"><b>${ap.length?(ap.length===1?'1 persona se ha apuntado':ap.length+' personas se han apuntado'):'Aún no se ha apuntado nadie'}</b>${ap.map(x=>{const mt=isMatch(x.uid),full=a.team&&!mt&&!F.includes(x.role);return `<div><span><b>${esc(x.riot)}</b><br>${esc(x.role)}${full?', ocupado':''}</span><div class="ro"><button class="ico" data-a="dm" data-id="${esc(x.uid)}" data-n="${esc(x.riot)}" aria-label="Mensaje a ${esc(x.riot)}">${BUB}</button><button ${mt||full?'':'hidden '}data-a="copy" data-v="${esc(x.riot)}">Copiar</button>${mt||full?'':`<button class="go" data-a="accept" data-id="${esc(x.uid)}">Hacer match</button>`}</div></div>`}).join('')}</div>
+ <button class="sw" data-a="now" aria-pressed="${isNow(a)}">${isNow(a)?`Disponible hasta las ${new Date(a.now).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`:'Marcar disponible ahora'}</button>${canPush()&&!pushOn?'<button data-a="push">Avísame cuando alguien se apunte</button>':''}<div class="acts"><button class="go" data-a="share">Compartir</button><button data-a="edit">Editar</button><button data-a="del">Retirar</button></div>`
+ :`<div class="acts"><button data-a="copy" data-v="${esc(a.riot)}">Copiar ID</button><button class="ico" data-a="dm" data-id="${esc(a.id)}" data-n="${esc(a.riot)}" aria-label="Mensaje a ${esc(a.riot)}">${BUB}</button>${joined?`<button data-a="leave" data-id="${esc(a.id)}">Desapuntarme</button>`:F.length||joinOf(a.id,me)?`<button class="go" data-a="join" data-id="${esc(a.id)}">${joinOf(a.id,me)?'Hacer match':'Me apunto'}</button>`:'<button disabled>Completo</button>'}</div>`}</article>`}
 const live=()=>ads.filter(a=>Date.now()-a.at<LIFE),mineAd=()=>live().find(a=>a.id===me);
 const DEMO={riot:'TuNombre#EUW',rank:'Oro',server:'EUW',mode:'SoloQ en dúo',mine:['Mid'],want:['Jungla'],when:'Por las noches',voice:'Discord',msg:'Busco jungla tranquilo para subir juntos.',at:Date.now()};
 function draw(){
- const L=live(),my=mineAd(),[s,m,r]=FS.map(i=>$(i).value);if(!my)fit=false;
- const base=L.filter(a=>(!s||a.server===s)&&(!m||a.mode===m)&&(!r||a.rank===r)&&(!fit||a.id===me||fits(a,my)));
- const V=base.filter(a=>!role||arr(a.want).includes(role)).sort((a,b)=>(b.id===me)-(a.id===me)||fits(b,my)-fits(a,my)||b.at-a.at);
- all('.tok').forEach(b=>{const c=base.filter(a=>arr(a.want).includes(b.dataset.r)).length,i=b.querySelector('i');b.setAttribute('aria-pressed',b.dataset.r===role);i.hidden=!c;i.textContent=c});
- FS.forEach(i=>$(i).classList.toggle('on',!!$(i).value));$('f-clear').hidden=!(s||m||r||role||fit);$('f-fit').hidden=!my;$('f-fit').setAttribute('aria-pressed',fit);
+ const L=live(),my=mineAd(),[s,m,r,g]=FS.map(i=>$(i).value);if(!my)fit=false;
+ const base=L.filter(a=>(!s||a.server===s)&&(!m||a.mode===m)&&(!r||a.rank===r)&&(!g||(a.tags||[]).includes(g))&&(!nowOnly||isNow(a))&&(!teamOnly||a.team)&&(!fit||a.id===me||fits(a,my)));
+ const P0=L.find(a=>a.id===pin),V=base.filter(a=>(!role||free(a).includes(role))&&a!==P0).sort((a,b)=>(b.id===me)-(a.id===me)||isNow(b)-isNow(a)||fits(b,my)-fits(a,my)||b.at-a.at);if(P0)V.unshift(P0);
+ all('.tok').forEach(b=>{const c=base.filter(a=>free(a).includes(b.dataset.r)).length,i=b.querySelector('i');b.setAttribute('aria-pressed',b.dataset.r===role);i.hidden=!c;i.textContent=c});
+ FS.forEach(i=>$(i).classList.toggle('on',!!$(i).value));$('f-clear').hidden=!(s||m||r||g||role||fit||nowOnly||teamOnly);$('f-now').setAttribute('aria-pressed',nowOnly);$('f-team').setAttribute('aria-pressed',teamOnly);$('f-fit').hidden=!my;$('f-fit').setAttribute('aria-pressed',fit);
  $('head').textContent=role?`Necesitan ${role}`:'Buscan gente ahora';
  $('count').textContent=state==='load'?'Cargando anuncios…':state==='off'?'Tablón sin conexión':L.length?(L.length===1?'1 anuncio activo':L.length+' anuncios activos'):'Sé el primero en publicar';
- all('.dock button').forEach(b=>b.textContent=my?'Editar mi anuncio':'Publicar mi anuncio');
+ $('dock').hidden=!!my;$('topgo').textContent=my?'Mi anuncio':'Publicar';$('acc').classList.toggle('on',pushOn);
  const msg=(h,p,b)=>`<div class="state"><div><h3>${h}</h3><p>${p}</p>${b}</div>${card(DEMO,{demo:1,tag:'Ejemplo'})}</div>`,pub='<button class="go" data-a="new">Publicar mi anuncio</button>';
  const h=state==='load'?'<div class="skel"></div>'.repeat(3):state==='off'?msg('No se pueden cargar los anuncios','Comprueba tu conexión y recarga la página. También puedes preparar tu anuncio y copiarlo como texto para pasarlo por Discord.',pub)
  :!L.length?msg('La cola está vacía','Publica el primer anuncio. Los demás verán qué juegas, a quién necesitas y podrán apuntarse con un toque.',pub)
  :!V.length?msg('Nadie encaja con esos filtros','Quita alguno, o publica tu anuncio para que te encuentren a ti.','<button data-a="clear">Quitar filtros</button>')
  :V.map(a=>card(a,{fit:fits(a,my)})).join('');
  if(h!==last){last=h;$('list').innerHTML=h}
- drawMatches();
+ drawInbox();drawMatches();
 }
-const form=()=>({riot:$('p-riot').value.trim(),server:$('p-server').value,rank:$('p-rank').value,mode:MODES.find((_,i)=>$('mode-'+i).checked)||MODES[0],mine:picked('mine'),want:picked('want'),when:$('p-when').value.trim(),voice:$('p-voice').value,msg:$('p-msg').value.trim(),champ,ctype:$('ct-play').checked?'play':'main'});
-const preview=()=>$('preview').innerHTML=card({...form(),at:Date.now()},{demo:1});
+const form=()=>({riot:$('p-riot').value.trim(),server:$('p-server').value,rank:$('p-rank').value,mode:MODES.find((_,i)=>$('mode-'+i).checked)||MODES[0],mine:picked('mine'),want:picked('want'),when:$('p-when').value.trim(),voice:$('p-voice').value,msg:$('p-msg').value.trim(),champ,ctype:$('ct-play').checked?'play':'main',team:$('p-team').checked&&TEAMS.some(t=>$('mode-'+MODES.indexOf(t)).checked),tags:STYLE.filter((_,i)=>$('tag-'+i).checked),now:$('p-now').checked});
+const preview=()=>{const a=form();$('teambox').hidden=!TEAMS.includes(a.mode);$('lmine').textContent=a.team?'Ya cubierto (tú y tus amigos)':'Yo juego de';$('lwant').textContent=a.team?'Huecos libres':'Me falta';
+ STYLE.forEach((_,i)=>$('tag-'+i).disabled=a.tags.length>2&&!$('tag-'+i).checked);const old=mineAd();$('preview').innerHTML=card({...a,seats:a.team&&old?.team?old.seats:{},now:a.now?Date.now()+36e5:0,at:Date.now()},{demo:1})};
 // El servidor sale de la etiqueta si es la que Riot pone por defecto; el rango, de lo último que publicó ese Riot ID
 const TAG={EUW:'EUW',EUW1:'EUW',EUNE:'EUNE',EUN1:'EUNE',LAN:'LAN',LA1:'LAN',LAS:'LAS',LA2:'LAS',NA:'NA',NA1:'NA',BR:'BR',BR1:'BR',TR:'TR',TR1:'TR',KR:'KR',KR1:'KR',JP:'JP',JP1:'JP',OCE:'OCE',OC1:'OCE'};
 const touched={},norm=s=>s.trim().toLowerCase(),known=()=>{try{return JSON.parse(store.get('known')||'{}')}catch{return{}}};
@@ -303,38 +353,66 @@ const say=t=>$('say').textContent=t;
 function check(){const a=form();
  if(!okRiot(a.riot)){say('Escribe tu Riot ID completo, con la almohadilla: Nombre#TAG.');$('p-riot').focus();return}
  if(!a.mine.length||!a.want.length){say('Marca al menos una posición tuya y una que te falte.');$(a.mine.length?'want-0':'mine-0').focus();return}
+ if(a.team&&a.mine.some(r=>a.want.includes(r))){say('En un equipo, cada posición es de una sola persona: no la marques en los dos sitios.');return}
  say('');return a}
 function openPost(){const a=mineAd();
  if(a){for(const k of['riot','server','rank','when','voice','msg'])$('p-'+k).value=a[k]??'';MODES.forEach((m,i)=>$('mode-'+i).checked=m===a.mode);
   ROLES.forEach((r,i)=>{$('mine-'+i).checked=arr(a.mine).includes(r);$('want-'+i).checked=arr(a.want).includes(r)})}
  else{if(!$('p-riot').value)$('p-riot').value=store.get('riot');if(role&&!picked('mine').length)$('mine-'+ROLES.indexOf(role)).checked=true}
- $('ct-play').checked=a?.ctype==='play';$('ct-main').checked=a?.ctype!=='play';setChamp(a?a.champ:champ);$('ftitle').textContent=a?'Edita tu anuncio':'Tu anuncio';$('send').textContent=a?'Guardar':'Publicar';say('');touched.server=touched.rank=a?1:0;$('hint').textContent='';if(!a)autofill();preview();$('post').showModal()}
+ if(a){$('p-team').checked=!!a.team;$('p-now').checked=isNow(a);STYLE.forEach((t,i)=>$('tag-'+i).checked=(a.tags||[]).includes(t))}$('ct-play').checked=a?.ctype==='play';$('ct-main').checked=a?.ctype!=='play';setChamp(a?a.champ:champ);$('ftitle').textContent=a?'Edita tu anuncio':'Tu anuncio';$('send').textContent=a?'Guardar':'Publicar';say('');touched.server=touched.rank=a?1:0;$('hint').textContent='';if(!a)autofill();preview();$('post').showModal()}
+$('topgo').onclick=()=>{const o=document.querySelector('.own');if(!mineAd())openPost();else if(o)o.scrollIntoView({block:'center'});else{reset();document.querySelector('.own')?.scrollIntoView({block:'center'})}};
 all('[data-open]').forEach(b=>b.onclick=openPost);all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('form').addEventListener('input',preview);$('form').addEventListener('change',preview);
 all('.quick button').forEach(b=>b.onclick=()=>{$('p-when').value=b.textContent;$('p-when').dispatchEvent(new Event('input',{bubbles:true}))});
-const reset=()=>{role='';fit=false;FS.forEach(i=>{$(i).value='';store.set(i,'')});draw()};
+$('f-now').onclick=()=>{nowOnly=!nowOnly;draw()};$('f-team').onclick=()=>{teamOnly=!teamOnly;draw()};
+const reset=()=>{role='';fit=nowOnly=teamOnly=false;FS.forEach(i=>{$(i).value='';store.set(i,'')});draw()};
 $('map').onclick=e=>{const b=e.target.closest('.tok');if(b){role=role===b.dataset.r?'':b.dataset.r;draw()}};
 FS.forEach(i=>$(i).onchange=()=>{store.set(i,$(i).value);draw()});$('f-clear').onclick=reset;$('f-fit').onclick=()=>{fit=!fit;draw()};
 // Clave secreta de este navegador: permite editar tu anuncio sin registrarte
-const token=(()=>{let t=store.get('token');if(!/^[a-f0-9]{64}$/.test(t)){t=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('token',t)}return t})();
+let token=(()=>{let t=store.get('token');if(!/^[a-f0-9]{64}$/.test(t)){t=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('token',t)}return t})();
 async function api(path,method='GET',body){
  const r=await fetch('/api/'+path,{method,headers:{'x-token':token,...(body&&{'content-type':'application/json'})},body:body&&JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'No se pudo conectar. Prueba otra vez.'),{shown:1});return j}
 const why=e=>e.shown?e.message:'No se pudo conectar. Prueba otra vez.';
-const take=d=>{me=d.me;ads=d.ads;joins=d.joins;state='ok';draw()};
+const take=d=>{me=d.me;ads=d.ads;joins=d.joins;dms=d.dms||[];given=d.given||{};info=d;state='ok';drawMe();draw()};
 let turn=0;const refresh=async()=>{const n=++turn;try{const d=await api('ads');if(n===turn)take(d)}catch(e){console.error(e);if(state!=='ok'){state='off';draw()}}};
 $('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a,id=b.dataset.id;
  if(k==='copy')return clip(b.dataset.v,'Riot ID copiado. Agrégalo desde el cliente.');
+ if(k==='dm')return openDm(id,b.dataset.n);if(k==='rep')return openRep(id,b.dataset.n);if(k==='kud')return openKud(id,b.dataset.n);if(k==='share')return share();if(k==='push')return enablePush();
  if(k==='new'||k==='edit')return openPost();if(k==='clear')return reset();
- if(k==='join'&&!joinOf(id,me)){target=id;const a=ads.find(x=>x.id===id);if(!a)return;const my=mineAd(),w=arr(a.want);$('jto').textContent=`${a.riot} verá tu Riot ID en su anuncio.`;$('j-role').innerHTML=opts(w);
+ if(k==='join'&&!joinOf(id,me)){target=id;const a=ads.find(x=>x.id===id);if(!a)return;const my=mineAd(),w=free(a);$('jto').textContent=`${a.riot} verá tu Riot ID en su anuncio.`;$('j-role').innerHTML=opts(w);
   $('j-riot').value=my?.riot||store.get('riot');const p=w.includes(role)?role:w.find(r=>arr(my?.mine).includes(r));if(p)$('j-role').value=p;$('jsay').textContent='';$('join').showModal();return}
  if(k==='del'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Retirar ya?';return}
  b.disabled=true;
- try{if(k==='accept'||k==='join'){const my=mineAd(),them=joinOf(id,me);await api('joins','POST',{id,riot:my?.riot||store.get('riot'),role:arr(my?.mine).find(x=>x!==them.role)||arr(my?.mine)[0]||'Top'});await refresh()}
+ try{if(k==='now'){turn++;take(await api('ads','PATCH',{now:!isNow(mineAd())}));toast(isNow(mineAd())?'Sales arriba durante 1 hora':'Ya no sales como disponible')}
+  if(k==='accept'||k==='join'){const my=mineAd(),them=joinOf(id,me);await api('joins','POST',{id,riot:my?.riot||store.get('riot'),role:arr(my?.mine).find(x=>x!==them.role)||arr(my?.mine)[0]||'Top'});await refresh()}
   if(k==='del'){turn++;take(await api('ads','DELETE'));toast('Anuncio retirado')}
   if(k==='leave'){await api('joins','DELETE',{id});await refresh();toast('Ya no estás apuntado')}}catch(x){console.error(x);b.disabled=false;toast(why(x))}};
-$('matches').onclick=$('list').onclick;
+$('matches').onclick=$('inbox').onclick=$('list').onclick;
+async function share(){const a=mineAd(),url=`${location.origin}/?a=${me}`,text=`Busco ${free(a).join(', ')} para ${a.mode} en ${a.server}. ¿Te apuntas?`;
+ if(navigator.share){try{await navigator.share({title:'Falta uno',text,url});return}catch(e){if(e.name==='AbortError')return}}clip(`${text} ${url}`,'Enlace copiado. Pégalo donde quieras.')}
+let rid=null;function openRep(id,n){rid=id;$('rwho').textContent=`¿Qué pasa con ${n}? Si reportas o bloqueas, dejaréis de veros en la web.`;WHY.forEach((_,i)=>$('why-'+i).checked=false);$('rerr').textContent='';$('rep').showModal()}
+async function safety(act){const reason=WHY.find((_,i)=>$('why-'+i).checked);if(act==='report'&&!reason)return $('rerr').textContent='Elige un motivo.';try{await api('safety','POST',{act,id:rid,reason});$('rep').close();await refresh();toast(act==='report'?'Reporte enviado. Ya no verás a esa persona.':'Bloqueado. Ya no os veréis.')}catch(x){$('rerr').textContent=why(x)}}
+$('rsend').onclick=()=>safety('report');$('rblock').onclick=()=>safety('block');
+let kid=null;function openKud(id,n){kid=id;$('kwho').textContent=`Marca lo bueno de jugar con ${n}. Se suma a su anuncio sin decir quién lo ha puesto.`;KUDOS.forEach((t,i)=>$('kud-'+i).checked=(given[id]||[]).includes(t));$('kerr').textContent='';$('kud').showModal()}
+$('ksend').onclick=async()=>{try{await api('kudos','POST',{id:kid,tags:KUDOS.filter((_,i)=>$('kud-'+i).checked)});$('kud').close();await refresh();toast('Valoración guardada')}catch(x){$('kerr').textContent=why(x)}};
+// Cuenta
+function drawMe(){$('dsec').hidden=!info.discord;$('dbtn').hidden=!!info.linked;if(info.linked)$('dtext').textContent='Tienes Discord enlazado. Entra con él en otro dispositivo y verás tu anuncio.';$('bsec').hidden=!info.blocked;$('btext').textContent=info.blocked===1?'Has bloqueado a 1 persona.':`Has bloqueado a ${info.blocked} personas.`;
+ $('ptext').textContent=canPush()?pushOn?'Los avisos están activados en este navegador.':'Te avisamos cuando alguien se apunte, te escriba o haya match, aunque tengas la web cerrada.':/iPhone|iPad/.test(navigator.userAgent)?'En iPhone, pulsa Compartir y «Añadir a pantalla de inicio», abre la web desde ese icono y activa aquí los avisos. Para llevarte tu anuncio, crea antes un código aquí abajo.':'Este navegador no permite avisos. Prueba con Chrome o Firefox.';
+ $('pbtn').hidden=!canPush();$('pbtn').textContent=pushOn?'Apagar avisos':'Activar avisos';$('pbtn').classList.toggle('go',!pushOn)}
+$('acc').onclick=()=>{$('cerr').textContent='';$('code').textContent='';drawMe();$('me').showModal()};
+$('cmake').onclick=async()=>{try{const{code}=await api('link','POST',{});$('code').textContent=code.slice(0,4)+' '+code.slice(4);$('cerr').textContent=''}catch(x){$('cerr').textContent=why(x)}};
+$('cuse').onclick=async()=>{try{await api('link','POST',{code:$('cin').value});$('cin').value='';$('me').close();await refresh();toast('Hecho. Aquí tienes tu anuncio y tus matches.')}catch(x){$('cerr').textContent=why(x)}};
+$('bbtn').onclick=async()=>{try{await api('safety','POST',{act:'unblock'});await refresh();toast('Desbloqueados')}catch(x){toast(why(x))}};
+$('dbtn').onclick=async()=>{try{location.href=(await api('discord','POST',{})).url}catch(x){toast(why(x))}};
+// Avisos
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-t.length%4)%4)),c=>c.charCodeAt(0));
+const shown=()=>{drawMe();draw()};
+async function enablePush(){if(!canPush())return $('acc').click();try{if(await Notification.requestPermission()!=='granted')return toast('Has bloqueado los avisos. Actívalos en los ajustes del navegador.');
+ const g=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const{key}=await api('push'),sub=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});await api('push','POST',{sub:sub.toJSON()});pushOn=true;toast('Avisos activados');shown()}catch(x){console.error(x);toast(x.shown?why(x):'No se pudieron activar los avisos en este navegador.')}}
+$('pbtn').onclick=async()=>{if(!pushOn)return enablePush();try{const s=await(await navigator.serviceWorker.getRegistration('/'))?.pushManager.getSubscription();if(s){await api('push','DELETE',{endpoint:s.endpoint});await s.unsubscribe()}pushOn=false;toast('Avisos apagados');shown()}catch(x){toast(why(x))}};
+if(canPush())navigator.serviceWorker.getRegistration('/').then(g=>g?.pushManager.getSubscription()).then(s=>{pushOn=!!s&&Notification.permission==='granted';shown()}).catch(()=>{});
 $('jform').onsubmit=async e=>{e.preventDefault();const riot=$('j-riot').value.trim();
  if(!okRiot(riot)){$('jsay').textContent='Escribe tu Riot ID completo: Nombre#TAG.';return}
  $('jsend').disabled=true;try{await api('joins','POST',{id:target,riot,role:$('j-role').value});store.set('riot',riot);$('join').close();await refresh();if(!isMatch(target))toast('Apuntado. Si te corresponde, saltará el match.')}
@@ -342,12 +420,13 @@ $('jform').onsubmit=async e=>{e.preventDefault();const riot=$('j-riot').value.tr
 $('copy').onclick=()=>{const a=check();if(a)clip(`Busco ${a.want.join(', ')} para ${a.mode} (${a.server}, ${a.rank}). Juego de ${a.mine.join(', ')}.${byId(a.champ)?` ${a.ctype==='play'?'Con ganas de jugar':'Main'} ${byId(a.champ).name}.`:''}${a.when?' '+a.when+'.':''} Voz: ${a.voice}.${a.msg?' '+a.msg:''}\nRiot ID: ${a.riot}`,'Anuncio copiado')};
 $('form').onsubmit=async e=>{e.preventDefault();const a=check();if(!a)return;
  $('send').disabled=true;try{turn++;take(await api('ads','POST',a));store.set('riot',a.riot);store.set('known',JSON.stringify({...known(),[norm(a.riot)]:{server:a.server,rank:a.rank}}));$('form').reset();champ='';$('post').close();reset();toast('Publicado. Ya estás en el tablón.');$('head').scrollIntoView({block:'start'})}catch(x){console.error(x);say(why(x))}$('send').disabled=false};
+const Q=new URLSearchParams(location.search);if(/^[a-f0-9]{24}$/.test(Q.get('a')))pin=Q.get('a');if(location.search)history.replaceState(null,'','/');
 draw();
-refresh();
+refresh().then(()=>{if(pin){if(live().some(a=>a.id===pin))document.querySelector('.pin')?.scrollIntoView({block:'center'});else toast('Ese anuncio ya no está. Mira los demás.')}if(Q.get('discord'))toast(Q.get('discord')==='ok'?'Has entrado con Discord':'No se pudo entrar con Discord. Prueba otra vez.')});
 api('champs').then(d=>{CV=d.v;champs=d.list;draw()}).catch(e=>console.error(e)).finally(()=>{listChamps();if($('post').open){const a=mineAd();if(a?.champ||champ)setChamp(champ||a.champ)}});
 const idle=()=>!document.hidden&&!document.querySelector('[data-sure]');
 // Con anuncio o candidaturas se mira más a menudo, para que el match salte a los dos casi a la vez
-let tick=0;setInterval(()=>{if(idle()&&(++tick%3===0||mineAd()||Object.keys(joins).length))refresh()},8000);document.addEventListener('visibilitychange',()=>{if(idle())refresh()});
+let tick=0;setInterval(()=>{if(idle()&&(++tick%3===0||mineAd()||dms.length||Object.keys(joins).length))refresh()},8000);document.addEventListener('visibilitychange',()=>{if(idle())refresh()});
 }
 </script>
 </body></html>
