@@ -27,7 +27,8 @@ export default handler(async req => {
   const b = req.body || {};
   const ad = {
     riot: riotId(b.riot), server: one(b.server, SERVERS, 'servidor'), rank: one(b.rank, RANKS, 'rango'), mode: one(b.mode, MODES, 'modo'),
-    mine: roles(b.mine), want: roles(b.want), when: text(b.when, 60), voice: one(b.voice, VOICES, 'voz'), msg: text(b.msg, 240), at: Date.now(),
+    mine: roles(b.mine), want: roles(b.want), when: text(b.when, 60), voice: one(b.voice, VOICES, 'voz'), msg: text(b.msg, 240),
+    champ: /^[A-Za-z0-9]{2,24}$/.test(b.champ) ? b.champ : '', ctype: b.ctype === 'play' ? 'play' : 'main', at: Date.now(),
   };
   const all = await readAll('ads');
   const old = Object.keys(all).filter(id => !fresh(all[id]));
